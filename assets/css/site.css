@@ -55,8 +55,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
 .brand:hover { color: var(--ink); }
 .brand img { width: 54px; height: 55px; object-fit: contain; }
-.brand b { display: block; font-size: 15px; font-weight: 600; line-height: 1.4; }
-.brand span { display: block; font-size: 13px; font-weight: 500; color: var(--red-dk); line-height: 1.4; }
+.brand b { display: block; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.brand > span { display: flex; flex-direction: column; }
+.brand > span > span { display: block; font-size: 13px; font-weight: 500; color: var(--red-dk); line-height: 1.4; }
 .hd-actions { display: flex; align-items: center; gap: 16px; }
 .langs { display: flex; border: 1px solid var(--ctl); border-radius: 999px; padding: 4px; gap: 2px; }
 .langs a { min-width: 44px; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); }
@@ -368,7 +369,7 @@ fieldset.fs legend::before { content: ''; width: 8px; height: 8px; background: v
 @media (max-width: 720px) {
   .wrap { padding: 0 16px; }
   .brand img { width: 44px; height: 45px; }
-  .brand b { font-size: 14px; } .brand span { font-size: 12px; }
+  .brand b { font-size: 14px; } .brand > span > span { font-size: 12px; }
   .langs a { min-width: 36px; padding: 0 8px; }
   .hero-red { padding: 40px 24px; min-height: 0; flex-basis: 100%; }
   .hero-red h1 { font-size: 34px; }
