@@ -25,55 +25,55 @@
       { id: 'relief', n: '01', title: L('الإغاثة', 'Secours', 'Relief'),
         short: L('التدخل عند الكوارث والحوادث، ودعم الخدمات الصحية، وتكوين المتطوعين في إدارة الأزمات', 'Intervention lors des catastrophes et accidents, soutien aux services de santé, formation à la gestion de crise', 'Responding to disasters and accidents, supporting health services, training in crisis management'),
         long: L('التدخل عند الكوارث والحوادث ودعم الخدمات الصحية، وتكوين المتطوعين في الاستعداد للطوارئ وإدارتها', 'Intervenir lors des catastrophes et des accidents, soutenir les services de santé et former les bénévoles à la préparation et à la gestion des urgences.', 'Responding to disasters and accidents, supporting health services and training volunteers in emergency preparedness and management.'),
-        bullets: { ar: ['التدخل السريع عند الحوادث والكوارث الطبيعية', 'إيصال المساعدات العاجلة إلى المتضررين', 'تكوين فرق التدخل في إدارة الأزمات'], fr: ['Intervention rapide lors des accidents et catastrophes naturelles', 'Acheminement de l’aide d’urgence aux sinistrés', 'Formation des équipes d’intervention à la gestion de crise'], en: ['Rapid response to accidents and natural disasters', 'Delivering emergency aid to people affected', 'Training response teams in crisis management'] }, image: null },
+        bullets: { ar: ['التدخل السريع عند الحوادث والكوارث الطبيعية', 'إيصال المساعدات العاجلة إلى المتضررين', 'تكوين فرق التدخل في إدارة الأزمات'], fr: ['Intervention rapide lors des accidents et catastrophes naturelles', 'Acheminement de l’aide d’urgence aux sinistrés', 'Formation des équipes d’intervention à la gestion de crise'], en: ['Rapid response to accidents and natural disasters', 'Delivering emergency aid to people affected', 'Training response teams in crisis management'] }, image: 'assets/img/photos/field-support.jpg' },
       { id: 'social', n: '02', title: L('العمل الاجتماعي', 'Action sociale', 'Social action'),
         short: L('مرافقة العائلات والأشخاص في وضعية هشاشة داخل مجتمعنا المحلي', 'Accompagnement des familles et des personnes en situation de précarité', 'Supporting families and people in vulnerable situations'),
         long: L('الاستجابة لاحتياجات الأشخاص والعائلات في وضعية هشاشة داخل مجتمعنا المحلي', 'Répondre aux besoins des personnes et des familles en situation de précarité dans notre communauté.', 'Meeting the needs of people and families in vulnerable situations in our community.'),
-        bullets: { ar: ['حملات المساعدات الغذائية والعودة المدرسية', 'زيارة كبار السن والأشخاص ذوي الإعاقة', 'توجيه العائلات نحو الخدمات المتاحة'], fr: ['Campagnes d’aide alimentaire et de rentrée scolaire', 'Visites aux personnes âgées et aux personnes handicapées', 'Orientation des familles vers les services disponibles'], en: ['Food aid and back-to-school campaigns', 'Visiting older people and people with disabilities', 'Guiding families to available services'] }, image: null },
+        bullets: { ar: ['حملات المساعدات الغذائية والعودة المدرسية', 'زيارة كبار السن والأشخاص ذوي الإعاقة', 'توجيه العائلات نحو الخدمات المتاحة'], fr: ['Campagnes d’aide alimentaire et de rentrée scolaire', 'Visites aux personnes âgées et aux personnes handicapées', 'Orientation des familles vers les services disponibles'], en: ['Food aid and back-to-school campaigns', 'Visiting older people and people with disabilities', 'Guiding families to available services'] }, image: 'assets/img/photos/volunteers-group.jpg' },
       { id: 'health', n: '03', title: L('الصحة', 'Santé', 'Health'),
         short: L('حملات تحسيس وتقصّي في إطار الصحة العمومية، ومنها حملات التبرع بالدم', 'Campagnes de sensibilisation et de dépistage, dont les collectes de sang', 'Awareness and screening campaigns, including blood drives'),
         long: L('أنشطة في إطار الصحة العمومية: التحسيس والتقصّي من أجل رفاه الجميع', 'Des actions de santé publique : sensibilisation et dépistage pour le bien-être de tous.', 'Public health activities: awareness and screening for everyone’s wellbeing.'),
-        bullets: { ar: ['حملات التبرع بالدم', 'أيام تحسيسية وحملات تقصّي', 'التوعية بالصحة الوقائية'], fr: ['Collectes de sang', 'Journées de sensibilisation et de dépistage', 'Éducation à la santé préventive'], en: ['Blood drives', 'Awareness and screening days', 'Preventive health education'] }, image: null },
+        bullets: { ar: ['حملات التبرع بالدم', 'أيام تحسيسية وحملات تقصّي', 'التوعية بالصحة الوقائية'], fr: ['Collectes de sang', 'Journées de sensibilisation et de dépistage', 'Éducation à la santé préventive'], en: ['Blood drives', 'Awareness and screening days', 'Preventive health education'] }, image: 'assets/img/photos/awareness-session.jpg' },
       { id: 'firstaid', n: '04', title: L('الإسعافات الأولية', 'Premiers secours', 'First aid'),
         short: L('تكوين المتطوعين وتأمين التغطية الإسعافية في التظاهرات الرياضية والثقافية', 'Formation des bénévoles et couverture des événements sportifs et culturels', 'Training volunteers and covering sports and cultural events'),
         long: L('تكوين المتطوعين والعموم، وتأمين التغطية الإسعافية خلال الأنشطة الرياضية والثقافية', 'Former les bénévoles et le grand public, et assurer la couverture de secours lors des événements sportifs et culturels.', 'Training volunteers and the public, and providing first-aid cover at sports and cultural events.'),
-        bullets: { ar: ['دورات تكوين في الإسعافات الأولية', 'تغطية إسعافية للتظاهرات', 'تمارين محاكاة دورية'], fr: ['Formations aux premiers secours', 'Couverture de secours des événements', 'Exercices de simulation réguliers'], en: ['First-aid training courses', 'First-aid cover for events', 'Regular simulation drills'] }, image: null },
+        bullets: { ar: ['دورات تكوين في الإسعافات الأولية', 'تغطية إسعافية للتظاهرات', 'تمارين محاكاة دورية'], fr: ['Formations aux premiers secours', 'Couverture de secours des événements', 'Exercices de simulation réguliers'], en: ['First-aid training courses', 'First-aid cover for events', 'Regular simulation drills'] }, image: 'assets/img/photos/firstaid-demo.jpg' },
       { id: 'youth', n: '05', title: L('الشباب', 'Jeunesse', 'Youth'),
         short: L('إطار يرافق الشباب ويطوّر كفاءاتهم من خلال العمل التطوعي', 'Un cadre pour accompagner les jeunes et développer leurs compétences par le bénévolat', 'A space for young people to grow their skills through volunteering'),
         long: L('إطار يرافق الشباب ويطوّر كفاءاتهم ويشجّعهم على المبادرة من خلال العمل التطوعي', 'Un cadre qui accompagne les jeunes, développe leurs compétences et encourage leur initiative grâce au bénévolat.', 'A space that supports young people, builds their skills and encourages initiative through volunteering.'),
-        bullets: { ar: ['نوادي الشباب في المدارس والمعاهد', 'أنشطة بيئية ومجتمعية', 'تكوين القيادات الشابة'], fr: ['Clubs de jeunes dans les écoles et lycées', 'Actions environnementales et citoyennes', 'Formation de jeunes leaders'], en: ['Youth clubs in schools', 'Environmental and community activities', 'Training young leaders'] }, image: null },
+        bullets: { ar: ['نوادي الشباب في المدارس والمعاهد', 'أنشطة بيئية ومجتمعية', 'تكوين القيادات الشابة'], fr: ['Clubs de jeunes dans les écoles et lycées', 'Actions environnementales et citoyennes', 'Formation de jeunes leaders'], en: ['Youth clubs in schools', 'Environmental and community activities', 'Training young leaders'] }, image: 'assets/img/photos/youth-session.jpg' },
       { id: 'diffusion', n: '06', title: L('نشر المبادئ', 'Diffusion', 'Dissemination'),
         short: L('التعريف بالمبادئ الأساسية للحركة وبالقانون الدولي الإنساني', 'Faire connaître les principes du Mouvement et le droit international humanitaire', 'Promoting the Movement’s principles and international humanitarian law'),
         long: L('التعريف بالمبادئ الأساسية للحركة وبالقانون الدولي الإنساني من أجل تأثير إيجابي في المجتمع', 'Faire connaître les Principes fondamentaux du Mouvement et le droit international humanitaire pour un impact positif dans la société.', 'Promoting the Movement’s Fundamental Principles and international humanitarian law for a positive impact on society.'),
-        bullets: { ar: ['ورشات حول المبادئ الأساسية السبعة', 'التعريف بالقانون الدولي الإنساني', 'التوعية بحماية الشارة واحترامها'], fr: ['Ateliers sur les sept Principes fondamentaux', 'Initiation au droit international humanitaire', 'Sensibilisation au respect de l’emblème'], en: ['Workshops on the seven Fundamental Principles', 'Introducing international humanitarian law', 'Raising awareness of respect for the emblem'] }, image: null }
+        bullets: { ar: ['ورشات حول المبادئ الأساسية السبعة', 'التعريف بالقانون الدولي الإنساني', 'التوعية بحماية الشارة واحترامها'], fr: ['Ateliers sur les sept Principes fondamentaux', 'Initiation au droit international humanitaire', 'Sensibilisation au respect de l’emblème'], en: ['Workshops on the seven Fundamental Principles', 'Introducing international humanitarian law', 'Raising awareness of respect for the emblem'] }, image: 'assets/img/photos/trainer-whiteboard.jpg' }
     ];
 
     var news = [
-      { id: 'n1', program: 'health', date: '2026-11-28', status: 'published', pinned: true, cover: null, gallery: [],
+      { id: 'n1', program: 'health', date: '2026-11-28', status: 'published', pinned: true, cover: 'assets/img/photos/awareness-session.jpg', gallery: [],
         title: L('حملة للتبرع بالدم في جرجيس: كل قطرة تنقذ حياة', 'Collecte de sang à Zarzis : chaque goutte sauve une vie', 'Blood drive in Zarzis: every drop saves a life'),
         summary: L('نظّمت الهيئة يوماً مفتوحاً للتبرع بالدم بمقرّها في جرجيس، شارك فيه متطوعون وأهالي من مختلف أحياء المدينة. تولّى فريق الإسعاف استقبال المتبرعين ومرافقتهم طوال اليوم.', 'Le comité a organisé une journée de don de sang dans ses locaux à Zarzis, avec des bénévoles et des habitants de tous les quartiers. L’équipe de secourisme a accueilli et accompagné les donneurs toute la journée.', 'The committee held an open blood donation day at its Zarzis office, joined by volunteers and residents from across the city. The first-aid team welcomed and looked after donors all day.'),
         body: L('نظّمت الهيئة المحلية للهلال الأحمر التونسي بجرجيس يوماً مفتوحاً للتبرع بالدم بمقرّها، بالتعاون مع مركز نقل الدم بالجهة.\n\nشارك في الحملة متطوعون وأهالي من مختلف أحياء المدينة، وتولّى فريق الإسعاف استقبال المتبرعين ومرافقتهم طوال اليوم. نشكر كل من ساهم في إنجاح هذه المبادرة، ونذكّر بأن التبرع بالدم ممكن كل ثلاثة أشهر.', 'Le comité local du Croissant-Rouge Tunisien à Zarzis a organisé une journée de don de sang dans ses locaux, avec le centre régional de transfusion.\n\nDes bénévoles et des habitants de tous les quartiers ont participé. L’équipe de secourisme a accueilli et accompagné les donneurs toute la journée. Merci à toutes celles et ceux qui ont contribué : il est possible de donner son sang tous les trois mois.', 'The Zarzis local committee of the Tunisian Red Crescent held an open blood donation day at its office, together with the regional transfusion centre.\n\nVolunteers and residents from across the city took part, and the first-aid team welcomed and looked after donors all day. Thank you to everyone who helped: you can give blood every three months.') },
-      { id: 'n2', program: 'firstaid', date: '2026-11-21', status: 'published', pinned: false, cover: null, gallery: [],
+      { id: 'n2', program: 'firstaid', date: '2026-11-21', status: 'published', pinned: false, cover: 'assets/img/photos/firstaid-demo.jpg', gallery: [],
         title: L('دورة تكوين في الإسعافات الأولية لفائدة المتطوعين الجدد', 'Formation aux premiers secours pour les nouveaux bénévoles', 'First-aid training for new volunteers'),
         summary: L('تابع عشرون متطوعاً جديداً دورة تطبيقية في الإسعافات الأولية أشرف عليها مكوّنو الهيئة.', 'Vingt nouveaux bénévoles ont suivi une formation pratique aux premiers secours avec les formateurs du comité.', 'Twenty new volunteers completed hands-on first-aid training with the committee’s trainers.'),
         body: L('تابع عشرون متطوعاً جديداً دورة تطبيقية في الإسعافات الأولية أشرف عليها مكوّنو الهيئة.\n\nتناولت الدورة الإنعاش القلبي الرئوي ووضعية الأمان والتعامل مع النزيف والحروق، وختمت بتمرين محاكاة.', 'Vingt nouveaux bénévoles ont suivi une formation pratique aux premiers secours avec les formateurs du comité.\n\nAu programme : réanimation cardio-pulmonaire, position latérale de sécurité, hémorragies et brûlures, puis un exercice de simulation.', 'Twenty new volunteers completed hands-on first-aid training with the committee’s trainers.\n\nThe course covered CPR, the recovery position, bleeding and burns, and ended with a simulation exercise.') },
-      { id: 'n3', program: 'youth', date: '2026-11-06', status: 'published', pinned: false, cover: null, gallery: [],
+      { id: 'n3', program: 'youth', date: '2026-11-06', status: 'published', pinned: false, cover: 'assets/img/photos/youth-session.jpg', gallery: [],
         title: L('نادي الشباب: أنشطة توعوية في المدارس حول المبادئ الإنسانية', 'Club jeunesse : des ateliers dans les écoles sur les principes humanitaires', 'Youth club: school activities on humanitarian principles'),
         summary: L('زار متطوعو نادي الشباب عدداً من مدارس جرجيس للتعريف بالمبادئ الإنسانية بطريقة تفاعلية.', 'Les bénévoles du club jeunesse ont visité plusieurs écoles de Zarzis pour présenter les principes humanitaires de façon ludique.', 'Youth club volunteers visited several Zarzis schools to introduce humanitarian principles in an interactive way.'),
         body: L('زار متطوعو نادي الشباب عدداً من مدارس جرجيس للتعريف بالمبادئ الإنسانية بطريقة تفاعلية، عبر ألعاب وتمارين جماعية.', 'Les bénévoles du club jeunesse ont visité plusieurs écoles de Zarzis pour présenter les principes humanitaires à travers des jeux et des exercices en groupe.', 'Youth club volunteers visited several Zarzis schools to introduce humanitarian principles through games and group exercises.') },
-      { id: 'n4', program: 'relief', date: '2026-10-15', status: 'published', pinned: false, cover: null, gallery: [],
+      { id: 'n4', program: 'relief', date: '2026-10-15', status: 'published', pinned: false, cover: 'assets/img/photos/trainer-whiteboard.jpg', gallery: [],
         title: L('تمرين محاكاة للتدخل في حالات الطوارئ مع الحماية المدنية', 'Exercice de simulation d’urgence avec la Protection civile', 'Emergency simulation exercise with Civil Protection'),
         summary: L('شارك فريق التدخل في تمرين مشترك مع الحماية المدنية لاختبار سرعة الاستجابة والتنسيق.', 'L’équipe d’intervention a participé à un exercice commun avec la Protection civile pour tester la réactivité et la coordination.', 'The response team took part in a joint exercise with Civil Protection to test response speed and coordination.'),
         body: L('شارك فريق التدخل في تمرين مشترك مع الحماية المدنية لاختبار سرعة الاستجابة والتنسيق بين الفرق.', 'L’équipe d’intervention a participé à un exercice commun avec la Protection civile pour tester la réactivité et la coordination des équipes.', 'The response team took part in a joint exercise with Civil Protection to test response speed and coordination between teams.') },
-      { id: 'n5', program: 'diffusion', date: '2026-10-02', status: 'draft', pinned: false, cover: null, gallery: [],
+      { id: 'n5', program: 'diffusion', date: '2026-10-02', status: 'draft', pinned: false, cover: 'assets/img/photos/youth-session.jpg', gallery: [],
         title: L('ورشة حول القانون الدولي الإنساني لفائدة طلبة الجهة', '', ''),
         summary: L('ورشة تعريفية بالقانون الدولي الإنساني لفائدة طلبة الجامعات بالجهة.', '', ''),
         body: L('ورشة تعريفية بالقانون الدولي الإنساني لفائدة طلبة الجامعات بالجهة، بمشاركة مكوّنين من الهلال الأحمر التونسي.', '', '') },
-      { id: 'n6', program: 'health', date: '2026-09-18', status: 'published', pinned: false, cover: null, gallery: [],
+      { id: 'n6', program: 'health', date: '2026-09-18', status: 'published', pinned: false, cover: 'assets/img/photos/training-manikin.jpg', gallery: [],
         title: L('يوم تحسيسي حول الوقاية من الأمراض المزمنة', 'Journée de sensibilisation à la prévention des maladies chroniques', 'Awareness day on preventing chronic diseases'),
         summary: L('قيس ضغط الدم ونسبة السكر لأكثر من مئة مواطن، مع نصائح حول نمط العيش الصحي.', 'Mesure de la tension et de la glycémie pour plus de cent personnes, avec des conseils d’hygiène de vie.', 'Blood pressure and blood sugar checks for over a hundred people, with healthy-living advice.'),
         body: L('قيس متطوعو برنامج الصحة ضغط الدم ونسبة السكر لأكثر من مئة مواطن، وقدّموا نصائح حول التغذية والنشاط البدني.', 'Les bénévoles du programme santé ont mesuré la tension et la glycémie de plus de cent personnes et donné des conseils sur l’alimentation et l’activité physique.', 'Health programme volunteers checked blood pressure and blood sugar for over a hundred people and shared advice on diet and physical activity.') },
-      { id: 'n7', program: 'social', date: '2026-03-10', status: 'published', pinned: false, cover: null, gallery: [],
+      { id: 'n7', program: 'social', date: '2026-03-10', status: 'published', pinned: false, cover: 'assets/img/photos/field-support.jpg', gallery: [],
         title: L('توزيع مساعدات على العائلات المعوزة بمناسبة شهر رمضان', 'Distribution d’aide aux familles démunies pendant le Ramadan', 'Ramadan aid for families in need'),
         summary: L('وزّع المتطوعون قفافاً غذائية على العائلات المعوزة في مختلف أحياء جرجيس.', 'Les bénévoles ont distribué des colis alimentaires aux familles démunies dans les quartiers de Zarzis.', 'Volunteers delivered food parcels to families in need across Zarzis.'),
         body: L('وزّع المتطوعون قفافاً غذائية على العائلات المعوزة في مختلف أحياء جرجيس، بفضل تبرعات المحسنين.', 'Grâce aux dons, les bénévoles ont distribué des colis alimentaires aux familles démunies dans les quartiers de Zarzis.', 'Thanks to donations, volunteers delivered food parcels to families in need across Zarzis.') }
@@ -132,7 +132,7 @@
           'Bonjour {nom},\nMerci de vouloir rejoindre le Croissant-Rouge Tunisien à Zarzis.\nNuméro de demande : {numero}\nLe responsable des bénévoles étudiera votre demande et vous contactera dans les prochains jours.',
           'Hello {name},\nThank you for wanting to volunteer with the Tunisian Red Crescent in Zarzis.\nApplication number: {ref}\nOur volunteer manager will review your application and contact you in the coming days.'),
         updatedAt: daysAgo(3, 11), updatedBy: 'u3' },
-      { id: 'firstaid-course', kind: 'event', type: 'training', prefix: 'TRN', program: 'firstaid', cover: null,
+      { id: 'firstaid-course', kind: 'event', type: 'training', prefix: 'TRN', program: 'firstaid', cover: 'assets/img/photos/training-manikin.jpg',
         title: L('دورة الإسعافات الأولية الأساسية', 'Formation de base aux premiers secours', 'Basic first-aid course'),
         desc: L('دورة تطبيقية ليوم واحد يقدّمها مكوّنو الهيئة: الإنعاش القلبي الرئوي، ووضعية الأمان، والتعامل مع النزيف والحروق. الدورة مفتوحة للعموم ولأعوان المؤسسات.', 'Une formation pratique d’une journée par les formateurs du comité : réanimation cardio-pulmonaire, position latérale de sécurité, hémorragies et brûlures. Ouverte au public et aux agents d’entreprises.', 'A one-day hands-on course by the committee’s trainers: CPR, the recovery position, bleeding and burns. Open to the public and to company staff.'),
         when: L('السبت 10 جانفي 2027، 9:00 – 16:00', 'Samedi 10 janvier 2027, 9h00 – 16h00', 'Saturday 10 January 2027, 9:00 – 16:00'),
@@ -164,7 +164,7 @@
           'Bonjour {nom},\nNous avons bien reçu votre « {formulaire} » (n° {numero}).\nNotre équipe vous contactera rapidement.',
           'Hello {name},\nWe received your “{form}” (no. {ref}).\nOur team will contact you soon.'),
         createdAt: daysAgo(40) },
-      { id: 'blood-day', kind: 'event', type: 'event', prefix: 'EVT', program: 'health', cover: null,
+      { id: 'blood-day', kind: 'event', type: 'event', prefix: 'EVT', program: 'health', cover: 'assets/img/photos/awareness-session.jpg',
         title: L('يوم مفتوح للتبرع بالدم', 'Journée portes ouvertes de don de sang', 'Open blood donation day'),
         desc: L('يوم مفتوح للتبرع بالدم بالتعاون مع مركز نقل الدم بالجهة. يرجى التسجيل مسبقاً لتنظيم المواعيد.', 'Journée de don de sang avec le centre régional de transfusion. Merci de vous inscrire pour organiser les passages.', 'A blood donation day with the regional transfusion centre. Please register so we can plan time slots.'),
         when: L('24 ديسمبر 2026، 9:00 – 17:00', '24 décembre 2026, 9h00 – 17h00', '24 December 2026, 9:00 – 17:00'),
@@ -177,7 +177,7 @@
           'Bonjour {nom},\nVotre inscription à « {formulaire} » est confirmée (n° {numero}).\nDate : {date} — Lieu : {lieu}',
           'Hello {name},\nYou are registered for “{form}” (no. {ref}).\nDate: {date} — Place: {place}'),
         createdAt: daysAgo(30) },
-      { id: 'ihl-workshop', kind: 'event', type: 'event', prefix: 'EVT', program: 'diffusion', cover: null,
+      { id: 'ihl-workshop', kind: 'event', type: 'event', prefix: 'EVT', program: 'diffusion', cover: 'assets/img/photos/trainer-whiteboard.jpg',
         title: L('ورشة القانون الدولي الإنساني', 'Atelier de droit international humanitaire', 'International humanitarian law workshop'),
         desc: L('ورشة تعريفية بالقانون الدولي الإنساني لفائدة الطلبة.', '', ''), when: L('[التاريخ]', '', ''), place: L('مقر الهيئة، جرجيس', '', ''),
         status: 'hidden', showHome: false, deadline: '', capacity: 30, autoDeadline: false, autoFull: true,
@@ -244,14 +244,14 @@
         hours: L('[أيام وساعات الاستقبال]', '[Jours et horaires d’accueil]', '[Opening days and hours]'), facebook: 'https://facebook.com', instagram: 'https://instagram.com', maps: '' },
       hero: { title: L('إلى جانب أهالي جرجيس، في كل الظروف', 'Aux côtés des habitants de Zarzis, en toutes circonstances', 'Beside the people of Zarzis, whatever happens'),
         text: L('الهيئة المحلية للهلال الأحمر التونسي بجرجيس جمعية إنسانية تطوعية. نقدّم الإسعاف والإغاثة والدعم الاجتماعي والصحي، وننشر المبادئ الإنسانية في جهتنا.', 'Le comité local du Croissant-Rouge Tunisien à Zarzis est une association humanitaire de bénévoles. Nous apportons secours, aide sociale et soutien sanitaire, et diffusons les principes humanitaires dans notre région.', 'The Zarzis local committee of the Tunisian Red Crescent is a volunteer humanitarian association. We provide first aid, relief, social and health support, and promote humanitarian principles in our region.'),
-        btn1: L('انضم متطوعاً', 'Devenir bénévole', 'Become a volunteer'), btn2: L('تعرّف علينا', 'Qui sommes-nous', 'About us'), image: null },
+        btn1: L('انضم متطوعاً', 'Devenir bénévole', 'Become a volunteer'), btn2: L('تعرّف علينا', 'Qui sommes-nous', 'About us'), image: 'assets/img/photos/field-support.jpg' },
       stats: [
         { n: '120', label: L('متطوع ومتطوعة كل سنة', 'bénévoles par an', 'volunteers each year') },
         { n: '24', label: L('مسعفاً في فريق التدخل', 'secouristes dans l’équipe d’intervention', 'first aiders on the response team') },
         { n: '650', label: L('قفة مساعدات غذائية في السنة', 'colis alimentaires par an', 'food parcels each year') },
         { n: '2400', label: L('مستفيد من خدماتنا سنوياً', 'bénéficiaires par an', 'people helped each year') }
       ],
-      impactImage: null,
+      impactImage: 'assets/img/photos/volunteers-group.jpg',
       cta: { title: L('كن جزءاً من فريق المتطوعين', 'Rejoignez l’équipe des bénévoles', 'Join our volunteer team'),
         text: L('املأ الاستمارة في دقائق، وسيتواصل معك فريقنا لتحديد البرنامج الذي يناسبك', 'Remplissez le formulaire en quelques minutes : notre équipe vous contactera pour choisir le programme qui vous convient.', 'Fill in the form in a few minutes and our team will contact you to find the right program for you.'),
         btn: L('املأ استمارة التطوع', 'Remplir le formulaire', 'Fill in the form') },
@@ -259,7 +259,7 @@
       newsCount: 4,
       about: {
         intro: L('الهيئة المحلية بجرجيس فرع من فروع الهلال الأحمر التونسي. يعمل متطوعونا كل يوم لتخفيف المعاناة وحماية الكرامة الإنسانية، دون أي تمييز.', 'Le comité local de Zarzis est une branche du Croissant-Rouge Tunisien. Chaque jour, nos bénévoles agissent pour soulager les souffrances et protéger la dignité humaine, sans aucune discrimination.', 'The Zarzis local committee is a branch of the Tunisian Red Crescent. Every day our volunteers work to ease suffering and protect human dignity, without discrimination.'),
-        image: null,
+        image: 'assets/img/photos/volunteers-group.jpg',
         timeline: [
           { year: L('1957', '1957', '1957'), text: L('الاعتراف بالهلال الأحمر التونسي جمعيةً ذات مصلحة عمومية بمقتضى أمر 6 ماي 1957', 'Reconnaissance du Croissant-Rouge Tunisien comme association d’utilité publique (décret du 6 mai 1957)', 'The Tunisian Red Crescent is recognised as a public-interest association (decree of 6 May 1957)') },
           { year: L('[سنة]', '[Année]', '[Year]'), text: L('تأسيس الهيئة المحلية بجرجيس. [سطر عن ظروف التأسيس]', 'Création du comité local de Zarzis. [Une ligne sur sa création]', 'The Zarzis local committee is founded. [One line on how it started]') },
@@ -283,7 +283,7 @@
     };
 
     var outbox = [];
-    var db = { version: 1, createdAt: now.toISOString(), programs: programs, news: news, forms: forms, responses: responses, messages: messages, users: users, activity: activity, outbox: outbox, settings: settings };
+    var db = { version: 2, createdAt: now.toISOString(), programs: programs, news: news, forms: forms, responses: responses, messages: messages, users: users, activity: activity, outbox: outbox, settings: settings };
     // confirmation emails for the most recent seeded responses
     ['v12', 'v11', 't7'].forEach(function (rid) {
       var r = db.responses.filter(function (x) { return x.id === rid; })[0];
@@ -324,7 +324,7 @@
   function load() {
     if (db) return db;
     try { var raw = localStorage.getItem(KEY); if (raw) db = JSON.parse(raw); } catch (e) { db = null; }
-    if (!db || db.version !== 1) { db = seed(); persist(); }
+    if (!db || db.version !== 2) { db = seed(); persist(); }
     return db;
   }
   function persist() {
@@ -420,6 +420,7 @@
     reader.readAsDataURL(file);
   }
 
+  function src(u) { if (!u || /^(data:|https?:|\/|\.\.\/)/.test(u)) return u; return (window.CRZ_BASE || '') + u; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   window.CRZ = {
@@ -428,6 +429,6 @@
     byId: byId, form: form, program: program, responsesOf: responsesOf, effectiveStatus: effectiveStatus,
     nextRef: nextRef, submit: submit, addMessage: addMessage, buildMail: buildMail, fill: fill, mailVars: mailVars,
     personName: personName, personEmail: personEmail, personPhone: personPhone, fieldByRole: fieldByRole,
-    log: log, shrinkImage: shrinkImage, L: L
+    log: log, shrinkImage: shrinkImage, L: L, src: src
   };
 })();
