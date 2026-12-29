@@ -5,9 +5,9 @@
   --ok: #1F6B43; --ok-bg: #E6F2EA; --warn: #8A5A00; --warn-bg: #FCF1DC; --gray: #4A4D55; --gray-bg: #EEEEEC;
   --blue: #1D4E89; --blue-bg: #E3ECF7;
   --ease: cubic-bezier(.22,1,.36,1);
-  --font: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; --display: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif;
+  --font: 'Noto Sans', 'Alexandria', 'Segoe UI', Tahoma, sans-serif; --display: 'DM Sans', 'Alexandria', 'Segoe UI', sans-serif;
 }
-html[lang="ar"] { --font: 'Alexandria', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; --display: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif; }
+html[lang="ar"] { --font: 'Alexandria', 'Segoe UI', Tahoma, sans-serif; --display: 'Alexandria', 'Segoe UI', Tahoma, sans-serif; }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); font-size: 14px; line-height: 1.6; }
 a { color: var(--red-dk); }
@@ -417,3 +417,8 @@ html[lang="ar"] .login-side p { font-size: 15px; }
 html[lang="ar"] .login-main h2 { font-size: 22px; }
 html[lang="ar"] .modal-hd h2 { font-size: 16.5px; }
 html[lang="ar"] .sitesec-hd h2 { font-size: 14px; }
+
+/* French: DM Sans for titles and buttons, Noto Sans for text */
+.topbar h1, .card-hd h2, .panel-hd h2, .modal-hd h2, .login-main h2, .sitesec-hd h2, .settings .hd h2, .btn, .side nav a, .chip { font-family: var(--display); }
+html:not([lang="ar"]) .topbar h1, html:not([lang="ar"]) .login-side h1, html:not([lang="ar"]) .welcome h2 { letter-spacing: -0.02em; }
+html:not([lang="ar"]) .login-side h1 { font-weight: 500; }

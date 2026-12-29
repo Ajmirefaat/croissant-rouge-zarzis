@@ -6,10 +6,10 @@
   --dark: #1C1A18; --foot: #161513; --dtext: #EFE9DE; --dtext2: #AAA398; --dtext3: #8A847A;
   --ok-bg: #E6F2EA; --ok: #1F6B43;
   --ease: cubic-bezier(.22,1,.36,1);
-  --ar: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
-  --display: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif;
+  --ar: 'Noto Sans', 'Alexandria', 'Segoe UI', Tahoma, sans-serif;
+  --display: 'DM Sans', 'Alexandria', 'Segoe UI', sans-serif;
 }
-html[lang="ar"] { --ar: 'Alexandria', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; --display: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif; }
+html[lang="ar"] { --ar: 'Alexandria', 'Segoe UI', Tahoma, sans-serif; --display: 'Alexandria', 'Segoe UI', Tahoma, sans-serif; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #fff; color: var(--ink); font-family: var(--ar); font-size: 16px; line-height: 1.6; }
@@ -477,3 +477,12 @@ html[lang="ar"] .fld { font-size: 13.5px; }
   html[lang="ar"] .article h1 { font-size: 26px; }
   html[lang="ar"] .timeline .yr { font-size: 20px; }
 }
+
+/* French & English: DM Sans for headings, buttons and menus, Noto Sans for text (ICRC pairing) */
+h1, h2, h3, .btn, .nav-links a, .brand b, .langs a, .tag, .chip, .htag, .crumbs, .link-more, legend { font-family: var(--display); }
+html:not([lang="ar"]) h1, html:not([lang="ar"]) h2, html:not([lang="ar"]) h3 { letter-spacing: -0.015em; }
+html:not([lang="ar"]) .hero-h, html:not([lang="ar"]) .page-h1, html:not([lang="ar"]) .ev-head h1, html:not([lang="ar"]) .band-dark h2,
+html:not([lang="ar"]) .cta h2, html:not([lang="ar"]) .partner h2, html:not([lang="ar"]) .steps h2, html:not([lang="ar"]) .timeline .yr { font-weight: 500; letter-spacing: -0.025em; }
+html:not([lang="ar"]) .feat-body h3, html:not([lang="ar"]) .feat-h, html:not([lang="ar"]) .article h1, html:not([lang="ar"]) .part h2,
+html:not([lang="ar"]) .done h2, html:not([lang="ar"]) .closed-box h2, html:not([lang="ar"]) .mail-body h1 { font-weight: 500; letter-spacing: -0.02em; }
+html:not([lang="ar"]) .hero-red p, html:not([lang="ar"]) .lead { font-size: 17px; }
