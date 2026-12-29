@@ -125,14 +125,14 @@
     var formSection = [{ id: 's1', title: L('استمارة التسجيل', 'Formulaire d’inscription', 'Registration form') }];
 
     var forms = [
-      { id: 'volunteer', kind: 'volunteer', type: 'volunteer', prefix: 'CRZ', title: L('استمارة انخراط متطوّع', 'Fiche d’adhésion — Bénévole', 'Volunteer membership form'),
+      { id: 'volunteer', kind: 'volunteer', type: 'volunteer', prefix: 'CRTZ', title: L('استمارة انخراط متطوّع', 'Fiche d’adhésion — Bénévole', 'Volunteer membership form'),
         sections: volunteerSections, fields: volunteerFields, status: 'open', showHome: false,
         mail: mailL('تم استلام طلب التطوع', 'Votre demande de bénévolat est bien reçue', 'We received your volunteer application',
           'مرحباً {الاسم}،\nشكراً لرغبتك في التطوع مع الهلال الأحمر التونسي بجرجيس.\nرقم طلبك: {رقم_الطلب}\nسيراجع مسؤول المتطوعين طلبك ويتصل بك خلال الأيام القادمة.',
           'Bonjour {nom},\nMerci de vouloir rejoindre le Croissant-Rouge Tunisien à Zarzis.\nNuméro de demande : {numero}\nLe responsable des bénévoles étudiera votre demande et vous contactera dans les prochains jours.',
           'Hello {name},\nThank you for wanting to volunteer with the Tunisian Red Crescent in Zarzis.\nApplication number: {ref}\nOur volunteer manager will review your application and contact you in the coming days.'),
         updatedAt: daysAgo(3, 11), updatedBy: 'u3' },
-      { id: 'firstaid-course', kind: 'event', type: 'training', prefix: 'TRN', program: 'firstaid', cover: 'assets/img/photos/training-manikin.jpg',
+      { id: 'firstaid-course', kind: 'event', type: 'training', prefix: 'APS', program: 'firstaid', cover: 'assets/img/photos/training-manikin.jpg',
         title: L('دورة الإسعافات الأولية الأساسية', 'Formation de base aux premiers secours', 'Basic first-aid course'),
         desc: L('دورة تطبيقية ليوم واحد يقدّمها مكوّنو الهيئة: الإنعاش القلبي الرئوي، ووضعية الأمان، والتعامل مع النزيف والحروق. الدورة مفتوحة للعموم ولأعوان المؤسسات.', 'Une formation pratique d’une journée par les formateurs du comité : réanimation cardio-pulmonaire, position latérale de sécurité, hémorragies et brûlures. Ouverte au public et aux agents d’entreprises.', 'A one-day hands-on course by the committee’s trainers: CPR, the recovery position, bleeding and burns. Open to the public and to company staff.'),
         when: L('السبت 10 جانفي 2027، 9:00 – 16:00', 'Samedi 10 janvier 2027, 9h00 – 16h00', 'Saturday 10 January 2027, 9:00 – 16:00'),
@@ -201,11 +201,11 @@
     var vProg = [[4], [3, 0], [0], [1], [5], [2], [4, 1], [3, 0]];
     for (var i = 0; i < 8; i++) {
       var g = i % 2 === 0 ? 1 : 0;
-      responses.push({ id: 'v' + (5 + i), formId: 'volunteer', ref: 'CRZ-' + String(5 + i).padStart(4, '0'), createdAt: daysAgo(16 - i * 2, 10), status: vStatus[i], note: i === 3 ? 'اتصلت بها، موعد جلسة تعريفية يوم السبت' : '', lang: 'ar', mailId: 'seed',
+      responses.push({ id: 'v' + (5 + i), formId: 'volunteer', ref: 'CRTZ-' + String(5 + i).padStart(4, '0'), createdAt: daysAgo(16 - i * 2, 10), status: vStatus[i], note: i === 3 ? 'اتصلت بها، موعد جلسة تعريفية يوم السبت' : '', lang: 'ar', mailId: 'seed',
         data: { f1: firstNames[i * 2 + g], f2: lastNames[i], f3: frNames[i * 2 + g] + ' ' + frLast[i], f4: (1990 + i) + '-0' + (1 + i % 9) + '-1' + i, f5: String(10000000 + i * 1234567).slice(0, 8), f6: g === 0 ? 1 : 0, f7: jobs[i], f8: phone(i), f9: email(i * 2 + g), f10: hoods[i % 7] + '، جرجيس', f11: vProg[i], f12: i % 2 ? [5, 6] : [2, 5, 6], f13: [0], f14: i % 3 === 0 ? 0 : 1, f15: 'أرغب في المساهمة في خدمة أهالي جرجيس وتعلّم الإسعافات الأولية.', f16: true } });
     }
     for (i = 0; i < 8; i++) {
-      responses.push({ id: 't' + i, formId: 'firstaid-course', ref: 'TRN-' + String(35 + i).padStart(4, '0'), createdAt: daysAgo(12 - i, 9 + i % 6), status: 'new', note: '', lang: 'ar', mailId: 'seed',
+      responses.push({ id: 't' + i, formId: 'firstaid-course', ref: 'APS-' + String(35 + i).padStart(4, '0'), createdAt: daysAgo(12 - i, 9 + i % 6), status: 'new', note: '', lang: 'ar', mailId: 'seed',
         data: { e1a: firstNames[(i + 5) % 20] + ' ' + lastNames[(i + 3) % 10], e1b: phone(i + 20), e1c: email(i + 5), e1d: i === 2 ? 1 : 0, e1e: i === 2 ? 'شركة [الاسم]' : '', e1f: '', e1g: true } });
     }
     for (i = 0; i < 3; i++) {
@@ -234,7 +234,7 @@
 
     var activity = [
       { id: 'a1', at: daysAgo(0, 8), user: 'u2', text: L('نشر خبراً جديداً', 'a publié une actualité', 'published a news item') },
-      { id: 'a2', at: daysAgo(1, 14), user: 'u3', text: L('قبل الطلب CRZ-0007 وصدّره PDF', 'a accepté la demande CRZ-0007 et l’a exportée en PDF', 'accepted application CRZ-0007 and exported it') },
+      { id: 'a2', at: daysAgo(1, 14), user: 'u3', text: L('قبل الطلب CRTZ-0007 وصدّره PDF', 'a accepté la demande CRTZ-0007 et l’a exportée en PDF', 'accepted application CRTZ-0007 and exported it') },
       { id: 'a3', at: daysAgo(3, 11), user: 'u3', text: L('أضاف حقلاً إلى استمارة التطوع', 'a ajouté un champ au formulaire bénévole', 'added a field to the volunteer form') },
       { id: 'a4', at: daysAgo(7, 10), user: 'u1', text: L('حدّث شرائح الواجهة الرئيسية', 'a mis à jour les diapositives de l’accueil', 'updated the home page slides') }
     ];
@@ -286,7 +286,7 @@
     };
 
     var outbox = [];
-    var db = { version: 3, createdAt: now.toISOString(), programs: programs, news: news, forms: forms, responses: responses, messages: messages, users: users, activity: activity, outbox: outbox, settings: settings };
+    var db = { version: 3, refsV2: true, createdAt: now.toISOString(), programs: programs, news: news, forms: forms, responses: responses, messages: messages, users: users, activity: activity, outbox: outbox, settings: settings };
     // confirmation emails for the most recent seeded responses
     ['v12', 'v11', 't7'].forEach(function (rid) {
       var r = db.responses.filter(function (x) { return x.id === rid; })[0];
@@ -329,6 +329,7 @@
     try { var raw = localStorage.getItem(KEY); if (raw) db = JSON.parse(raw); } catch (e) { db = null; }
     if (db && db.version === 2) migrate2(db);
     if (!db || db.version !== 3) { db = seed(); persist(); }
+    if (fixRefs(db)) persist();
     return db;
   }
   /* v2 → v3: one banner becomes slides; the figures band is removed. Keeps everything else. */
@@ -342,6 +343,22 @@
     delete st.hero; delete st.stats; delete st.impactImage;
     st.sections = (st.sections || []).filter(function (x) { return x.key !== 'stats'; });
     d.version = 3; d.settings = st; db = d; persist();
+  }
+  /* Client's numbering: volunteer CRZ → CRTZ, first-aid course TRN → APS. Renames saved records once. */
+  function fixRefs(d) {
+    if (d.refsV2) return false;
+    var ren = { volunteer: ['CRZ', 'CRTZ'], 'firstaid-course': ['TRN', 'APS'] };
+    Object.keys(ren).forEach(function (fid) {
+      var a = ren[fid][0], b = ren[fid][1], f = (d.forms || []).filter(function (x) { return x.id === fid; })[0];
+      if (!f || f.prefix !== a) return;
+      f.prefix = b;
+      var map = {};
+      (d.responses || []).forEach(function (r) { if (r.formId === fid && r.ref && r.ref.indexOf(a + '-') === 0) { var nr = b + r.ref.slice(a.length); map[r.ref] = nr; r.ref = nr; } });
+      var swap = function (o) { var t = JSON.stringify(o); Object.keys(map).forEach(function (k) { t = t.split(k).join(map[k]); }); return JSON.parse(t); };
+      d.outbox = (d.outbox || []).map(function (m) { return m.formId === fid ? swap(m) : m; });
+      d.activity = swap(d.activity || []);
+    });
+    d.refsV2 = true; return true;
   }
   function persist() {
     try { localStorage.setItem(KEY, JSON.stringify(db)); return true; }

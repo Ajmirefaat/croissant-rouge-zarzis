@@ -41,7 +41,7 @@
       secs += '<section class="sh-sec"><h2><span>' + n + '. ' + esc(C.tx(sec.title, 'ar')) + '</span><span dir="ltr">' + esc(sec.title.fr || '') + '</span></h2>' + out + '</section>';
     });
     var consent = f.fields.filter(function (x) { return x.type === 'consent'; })[0];
-    var signs = isVol ? [['إمضاء المتطوع', 'Signature du bénévole'], ['إمضاء مسؤول المتطوعين', 'Signature du responsable'], ['ختم الهيئة', 'Cachet du comité']] : [['إمضاء المشارك', 'Signature du participant'], ['إمضاء المسؤول', 'Signature du responsable'], ['ختم الهيئة', 'Cachet du comité']];
+    var signs = [['ختم وإمضاء رئيس الهيئة', 'Cachet et signature du président du comité']];
     var titleAr = isVol ? 'استمارة انخراط متطوّع' : C.tx(f.title, 'ar'), titleFr = isVol ? 'Fiche d’adhésion — Bénévole' : (f.title.fr || '');
     return '<article class="sheet" dir="rtl"><header class="sh-head"><div class="sh-org"><img src="../assets/img/emblem.png" alt=""><div><div class="a">الهلال الأحمر التونسي</div><div class="b">الهيئة المحلية بجرجيس</div><div class="c" dir="ltr">Croissant-Rouge Tunisien — Comité local de Zarzis</div></div></div>' +
       '<div class="sh-box"><span>رقم الطلب / N°</span><strong dir="ltr">' + esc(r.ref) + '</strong><span>تاريخ الطلب / Date</span><strong>' + esc(C.fmtShort(r.createdAt)) + '</strong>' + (isVol ? '<span>الحالة / Statut</span><strong>' + (ST[r.status] || '') + '</strong>' : (f.when && C.tx(f.when, 'ar') ? '<span>الموعد / Date</span><strong>' + esc(C.tx(f.when, 'ar')) + '</strong>' : '')) + '</div></header>' +

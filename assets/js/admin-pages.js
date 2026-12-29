@@ -277,6 +277,9 @@
         (ML !== 'ar' && (!C.hasLang(W.mail.subject, ML) || !C.hasLang(W.mail.body, ML)) ? '<div class="info-box">' + T('إذا تُركت هذه النسخة فارغة تُرسَل الرسالة بالعربية.', 'Si cette version reste vide, le message part en arabe.') + '</div>' : '') +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn btn-sm" id="mPrev">' + T('معاينة الرسالة', 'Aperçu') + '</button><button class="btn btn-sm" id="mTest">' + T('إرسال نسخة تجريبية إلى بريدي', 'M’envoyer un test') + '</button></div></div>'
         : '<div class="card-pad muted">' + T('لن يتلقى المسجّلون أي رسالة.', 'Les inscrits ne recevront aucun e-mail.') + '</div>') + '</section>';
+    var numCard = '<section class="card"><div class="card-hd"><div><h2>' + T('ترقيم الطلبات', 'Numérotation des demandes') + '</h2><div class="sub">' + T('يظهر على الورقة المطبوعة وفي رسالة التأكيد', 'Affiché sur la fiche imprimée et dans l’e-mail') + '</div></div></div><div class="card-pad stack">' +
+      '<label class="f">' + T('بادئة الرقم (حروف لاتينية)', 'Préfixe (lettres latines)') + '<input type="text" id="ePrefix" dir="ltr" maxlength="6" autocomplete="off" value="' + esc(W.prefix || '') + '" style="text-transform:uppercase;letter-spacing:.06em"></label>' +
+      '<div class="small muted">' + T('الطلب القادم: ', 'Prochain numéro : ') + '<b dir="ltr" id="ePrefixEx" style="color:var(--ink)">' + esc(C.nextRef(W.prefix)) + '</b></div></div></section>';
     var chip = A.chip(eff);
     var preview = isVol ? '../volunteer.html' : '../event.html?id=' + encodeURIComponent(W.id) + '&preview=1';
     A.layout(isVol ? 'form' : 'events', {
@@ -284,7 +287,7 @@
       plainTitle: A.tl(W.title),
       sub: '<span id="dirtyNote"></span>',
       actions: '<a class="btn" href="' + preview + '" target="_blank">' + T('معاينة في الموقع', 'Aperçu') + '</a>' + (!isVol && A.user().role !== 'manager' || A.user().role === 'super' ? (isVol ? '' : '<button class="btn btn-danger" id="eDel">' + T('حذف', 'Supprimer') + '</button>') : '') + '<button class="btn btn-red" id="eSave">' + T('حفظ', 'Enregistrer') + '</button>',
-      body: '<div class="cols"><div class="grow stack" style="gap:24px">' + info + fields + '</div><div class="aside">' + vis + mail + '</div></div>'
+      body: '<div class="cols"><div class="grow stack" style="gap:24px">' + info + fields + '</div><div class="aside">' + vis + numCard + mail + '</div></div>'
     });
     function rer() { A.pages.formEdit(arg); }
     function markDirty() { var n = $('dirtyNote'); if (n) n.innerHTML = '<b style="color:var(--warn)">● ' + T('تغييرات غير محفوظة', 'Modifications non enregistrées') + '</b>'; }
@@ -293,8 +296,15 @@
     each('[data-fl]', function (b) { b.onclick = function () { S.lang = b.dataset.fl; rer(); }; });
     each('[data-ml]', function (b) { b.onclick = function () { S.mlang = b.dataset.ml; rer(); }; });
     each('[data-tx]', function (inp) { inp.oninput = function () { W[inp.dataset.tx][L] = inp.value; markDirty(); }; });
+    $('ePrefix').oninput = function () {
+      var v = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      if (v !== this.value) this.value = v;
+      if (v.length >= 2) { W.prefix = v; $('ePrefixEx').textContent = C.nextRef(v); this.removeAttribute('aria-invalid'); markDirty(); }
+      else { this.setAttribute('aria-invalid', 'true'); $('ePrefixEx').textContent = T('حرفان على الأقل', '2 caractères minimum'); }
+    };
+    $('ePrefix').onblur = function () { if (this.value.length < 2) { this.value = W.prefix; $('ePrefixEx').textContent = C.nextRef(W.prefix); this.removeAttribute('aria-invalid'); } };
     if (!isVol) {
-      $('eType').onchange = function () { W.type = this.value; W.prefix = { training: 'TRN', request: 'REQ', event: 'EVT' }[W.type]; markDirty(); };
+      $('eType').onchange = function () { W.type = this.value; if (['TRN', 'REQ', 'EVT'].indexOf(W.prefix) >= 0) W.prefix = { training: 'TRN', request: 'REQ', event: 'EVT' }[W.type]; markDirty(); rer(); };
       $('eProg').onchange = function () { W.program = this.value; markDirty(); };
       $('eCover').onclick = function (e) { if (e.target.id === 'rmCover') { W.cover = null; rer(); return; } A.pickImage(function (url) { W.cover = url; rer(); }); };
       each('[data-mode]', function (b) { b.onclick = function () { W.status = b.dataset.mode; rer(); }; });
