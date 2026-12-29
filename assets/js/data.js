@@ -236,26 +236,29 @@
       { id: 'a1', at: daysAgo(0, 8), user: 'u2', text: L('نشر خبراً جديداً', 'a publié une actualité', 'published a news item') },
       { id: 'a2', at: daysAgo(1, 14), user: 'u3', text: L('قبل الطلب CRZ-0007 وصدّره PDF', 'a accepté la demande CRZ-0007 et l’a exportée en PDF', 'accepted application CRZ-0007 and exported it') },
       { id: 'a3', at: daysAgo(3, 11), user: 'u3', text: L('أضاف حقلاً إلى استمارة التطوع', 'a ajouté un champ au formulaire bénévole', 'added a field to the volunteer form') },
-      { id: 'a4', at: daysAgo(7, 10), user: 'u1', text: L('حدّث أرقام الصفحة الرئيسية', 'a mis à jour les chiffres de l’accueil', 'updated the home page figures') }
+      { id: 'a4', at: daysAgo(7, 10), user: 'u1', text: L('حدّث شرائح الواجهة الرئيسية', 'a mis à jour les diapositives de l’accueil', 'updated the home page slides') }
     ];
 
     var settings = {
       contact: { address: L('[عنوان المقر]، جرجيس', '[Adresse du local], Zarzis', '[Office address], Zarzis'), phone: '[+216 00 000 000]', email: '[contact@…]',
         hours: L('[أيام وساعات الاستقبال]', '[Jours et horaires d’accueil]', '[Opening days and hours]'), facebook: 'https://facebook.com', instagram: 'https://instagram.com', maps: '' },
-      hero: { title: L('إلى جانب أهالي جرجيس، في كل الظروف', 'Aux côtés des habitants de Zarzis, en toutes circonstances', 'Beside the people of Zarzis, whatever happens'),
-        text: L('الهيئة المحلية للهلال الأحمر التونسي بجرجيس جمعية إنسانية تطوعية. نقدّم الإسعاف والإغاثة والدعم الاجتماعي والصحي، وننشر المبادئ الإنسانية في جهتنا.', 'Le comité local du Croissant-Rouge Tunisien à Zarzis est une association humanitaire de bénévoles. Nous apportons secours, aide sociale et soutien sanitaire, et diffusons les principes humanitaires dans notre région.', 'The Zarzis local committee of the Tunisian Red Crescent is a volunteer humanitarian association. We provide first aid, relief, social and health support, and promote humanitarian principles in our region.'),
-        btn1: L('انضم متطوعاً', 'Devenir bénévole', 'Become a volunteer'), btn2: L('تعرّف علينا', 'Qui sommes-nous', 'About us'), image: 'assets/img/photos/field-support.jpg' },
-      stats: [
-        { n: '120', label: L('متطوع ومتطوعة كل سنة', 'bénévoles par an', 'volunteers each year') },
-        { n: '24', label: L('مسعفاً في فريق التدخل', 'secouristes dans l’équipe d’intervention', 'first aiders on the response team') },
-        { n: '650', label: L('قفة مساعدات غذائية في السنة', 'colis alimentaires par an', 'food parcels each year') },
-        { n: '2400', label: L('مستفيد من خدماتنا سنوياً', 'bénéficiaires par an', 'people helped each year') }
+      slides: [
+        { id: 'sl1', type: 'message', on: true, image: 'assets/img/photos/field-support.jpg',
+          title: L('إلى جانب أهالي جرجيس، في كل الظروف', 'Aux côtés des habitants de Zarzis, en toutes circonstances', 'Beside the people of Zarzis, whatever happens'),
+          text: L('الهيئة المحلية للهلال الأحمر التونسي بجرجيس جمعية إنسانية تطوعية. نقدّم الإسعاف والإغاثة والدعم الاجتماعي والصحي، وننشر المبادئ الإنسانية في جهتنا.', 'Le comité local du Croissant-Rouge Tunisien à Zarzis est une association humanitaire de bénévoles. Nous apportons secours, aide sociale et soutien sanitaire, et diffusons les principes humanitaires dans notre région.', 'The Zarzis local committee of the Tunisian Red Crescent is a volunteer humanitarian association. We provide first aid, relief, social and health support, and promote humanitarian principles in our region.'),
+          btn1: L('انضم متطوعاً', 'Devenir bénévole', 'Become a volunteer'), link1: 'volunteer.html',
+          btn2: L('تعرّف علينا', 'Qui sommes-nous', 'About us'), link2: 'about.html' },
+        { id: 'sl2', type: 'activity', on: true, form: 'firstaid-course', image: null, title: L('', '', ''), text: L('', '', ''), btn1: L('', '', '') },
+        { id: 'sl3', type: 'message', on: true, image: 'assets/img/photos/volunteers-group.jpg',
+          title: L('ستة برامج، وفريق واحد في خدمة جرجيس', 'Six programmes, une seule équipe au service de Zarzis', 'Six programs, one team serving Zarzis'),
+          text: L('من الإغاثة والصحة إلى الشباب ونشر المبادئ الإنسانية: اكتشف برامجنا واختر المجال الذي تريد أن تساهم فيه.', 'Secours, santé, jeunesse, diffusion des principes humanitaires : découvrez nos programmes et choisissez où vous engager.', 'From relief and health to youth work and humanitarian principles: explore our programs and choose where to help.'),
+          btn1: L('اكتشف برامجنا', 'Découvrir nos programmes', 'Explore our programs'), link1: 'programs.html', btn2: L('انضم متطوعاً', 'Devenir bénévole', 'Become a volunteer'), link2: 'volunteer.html' }
       ],
-      impactImage: 'assets/img/photos/volunteers-group.jpg',
+      slideSeconds: 7,
       cta: { title: L('كن جزءاً من فريق المتطوعين', 'Rejoignez l’équipe des bénévoles', 'Join our volunteer team'),
         text: L('املأ الاستمارة في دقائق، وسيتواصل معك فريقنا لتحديد البرنامج الذي يناسبك', 'Remplissez le formulaire en quelques minutes : notre équipe vous contactera pour choisir le programme qui vous convient.', 'Fill in the form in a few minutes and our team will contact you to find the right program for you.'),
         btn: L('املأ استمارة التطوع', 'Remplir le formulaire', 'Fill in the form') },
-      sections: [{ key: 'hero', on: true }, { key: 'stats', on: true }, { key: 'events', on: true }, { key: 'news', on: true }, { key: 'programs', on: true }, { key: 'principles', on: true }, { key: 'cta', on: true }, { key: 'contact', on: true }],
+      sections: [{ key: 'hero', on: true }, { key: 'events', on: true }, { key: 'news', on: true }, { key: 'programs', on: true }, { key: 'principles', on: true }, { key: 'cta', on: true }, { key: 'contact', on: true }],
       newsCount: 4,
       about: {
         intro: L('الهيئة المحلية بجرجيس فرع من فروع الهلال الأحمر التونسي. يعمل متطوعونا كل يوم لتخفيف المعاناة وحماية الكرامة الإنسانية، دون أي تمييز.', 'Le comité local de Zarzis est une branche du Croissant-Rouge Tunisien. Chaque jour, nos bénévoles agissent pour soulager les souffrances et protéger la dignité humaine, sans aucune discrimination.', 'The Zarzis local committee is a branch of the Tunisian Red Crescent. Every day our volunteers work to ease suffering and protect human dignity, without discrimination.'),
@@ -283,7 +286,7 @@
     };
 
     var outbox = [];
-    var db = { version: 2, createdAt: now.toISOString(), programs: programs, news: news, forms: forms, responses: responses, messages: messages, users: users, activity: activity, outbox: outbox, settings: settings };
+    var db = { version: 3, createdAt: now.toISOString(), programs: programs, news: news, forms: forms, responses: responses, messages: messages, users: users, activity: activity, outbox: outbox, settings: settings };
     // confirmation emails for the most recent seeded responses
     ['v12', 'v11', 't7'].forEach(function (rid) {
       var r = db.responses.filter(function (x) { return x.id === rid; })[0];
@@ -324,8 +327,21 @@
   function load() {
     if (db) return db;
     try { var raw = localStorage.getItem(KEY); if (raw) db = JSON.parse(raw); } catch (e) { db = null; }
-    if (!db || db.version !== 2) { db = seed(); persist(); }
+    if (db && db.version === 2) migrate2(db);
+    if (!db || db.version !== 3) { db = seed(); persist(); }
     return db;
+  }
+  /* v2 → v3: one banner becomes slides; the figures band is removed. Keeps everything else. */
+  function migrate2(d) {
+    var st = d.settings || {}, h = st.hero, fresh = seed().settings.slides;
+    if (h) {
+      fresh[0].title = h.title || fresh[0].title; fresh[0].text = h.text || fresh[0].text;
+      fresh[0].btn1 = h.btn1 || fresh[0].btn1; fresh[0].btn2 = h.btn2 || fresh[0].btn2; fresh[0].image = h.image || null;
+    }
+    st.slides = st.slides || fresh; st.slideSeconds = st.slideSeconds || 7;
+    delete st.hero; delete st.stats; delete st.impactImage;
+    st.sections = (st.sections || []).filter(function (x) { return x.key !== 'stats'; });
+    d.version = 3; d.settings = st; db = d; persist();
   }
   function persist() {
     try { localStorage.setItem(KEY, JSON.stringify(db)); return true; }

@@ -263,6 +263,7 @@
       modes.map(function (m) { return '<button type="button" class="mode" data-mode="' + m[0] + '" aria-pressed="' + (W.status === m[0]) + '"><span class="dot"></span><span><b>' + m[1] + '</b><span class="h">' + m[2] + '</span></span></button>'; }).join('') +
       (W.status === 'open' && eff === 'closed' ? '<div class="warn-box" style="margin-bottom:8px">' + T('التسجيل مغلق حالياً تلقائياً (انتهى الأجل أو اكتمل العدد).', 'Inscriptions fermées automatiquement (date limite passée ou complet).') + '</div>' : '') +
       '<div class="sw-row"><span>' + T('إظهار في الصفحة الرئيسية', 'Afficher sur l’accueil') + '</span><button type="button" class="switch" role="switch" id="eHome" aria-checked="' + !!W.showHome + '"></button></div>' +
+      (A.can('site') ? '<div class="sw-row"><span>' + T('شريحة في الواجهة الرئيسية', 'Diapositive du bandeau d’accueil') + '<span class="small muted" style="display:block">' + T('تُنشر مباشرة · ترتيبها في «أقسام الموقع»', 'Publiée tout de suite · ordre dans « Sections du site »') + '</span></span><button type="button" class="switch" role="switch" id="eSlide" aria-checked="' + (A.db().settings.slides || []).some(function (x) { return x.type === 'activity' && x.form === W.id; }) + '"></button></div>' : '') +
       '<div class="lbl-sm" style="margin-top:12px">' + T('إغلاق التسجيل تلقائياً', 'Fermeture automatique') + '</div>' +
       '<div class="stack" style="gap:10px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label class="check"><input type="checkbox" id="eAD"' + (W.autoDeadline ? ' checked' : '') + '>' + T('في آخر أجل', 'À la date limite') + '</label><input type="date" class="inp" id="eDeadline" value="' + esc(W.deadline || '') + '" style="width:auto;flex:1" aria-label="' + T('آخر أجل', 'Date limite') + '"></div>' +
       '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label class="check"><input type="checkbox" id="eAF"' + (W.autoFull ? ' checked' : '') + '>' + T('عند اكتمال العدد', 'Quand c’est complet') + '</label><input type="number" min="0" class="inp" id="eCap" value="' + (W.capacity || '') + '" placeholder="' + T('عدد الأماكن', 'Places') + '" style="width:120px" aria-label="' + T('عدد الأماكن', 'Nombre de places') + '"></div>' +
@@ -298,6 +299,13 @@
       $('eCover').onclick = function (e) { if (e.target.id === 'rmCover') { W.cover = null; rer(); return; } A.pickImage(function (url) { W.cover = url; rer(); }); };
       each('[data-mode]', function (b) { b.onclick = function () { W.status = b.dataset.mode; rer(); }; });
       $('eHome').onclick = function () { W.showHome = !W.showHome; rer(); };
+      if ($('eSlide')) $('eSlide').onclick = function () {
+        var db = A.db(), sl = db.settings.slides = db.settings.slides || [], has = sl.some(function (x) { return x.type === 'activity' && x.form === W.id; });
+        if (has) db.settings.slides = sl.filter(function (x) { return !(x.type === 'activity' && x.form === W.id); });
+        else sl.unshift({ id: 'sl' + C.uid(), type: 'activity', on: true, form: W.id, image: null, title: C.L('', '', ''), text: C.L('', '', ''), btn1: C.L('', '', '') });
+        if (C.save()) A.toast(has ? T('أُزيلت الشريحة من الواجهة الرئيسية', 'Diapositive retirée de l’accueil') : (W.status === 'hidden' ? T('أُضيفت الشريحة، وستظهر عندما تجعل النشاط ظاهراً', 'Diapositive ajoutée : elle apparaîtra quand l’activité sera visible') : T('أُضيفت كأول شريحة في الواجهة الرئيسية', 'Ajoutée en première diapositive de l’accueil')));
+        rer();
+      };
       $('eAD').onchange = function () { W.autoDeadline = this.checked; markDirty(); };
       $('eAF').onchange = function () { W.autoFull = this.checked; markDirty(); };
       $('eDeadline').onchange = function () { W.deadline = this.value; markDirty(); };
@@ -328,31 +336,78 @@
     var ed = $('eDel'); if (ed) ed.onclick = function () {
       var n = C.responsesOf(W.id).length;
       A.confirm(T('حذف النموذج', 'Supprimer le formulaire'), T('سيُحذف النموذج' + (n ? ' و' + n + ' طلبات مرتبطة به' : '') + ' نهائياً. للإخفاء فقط اختر «مخفي».', 'Le formulaire' + (n ? ' et ses ' + n + ' réponses' : '') + ' seront supprimés définitivement. Pour simplement le cacher, choisissez « Masqué ».'), T('حذف', 'Supprimer'), function () {
-        var db = A.db(); db.forms = db.forms.filter(function (f) { return f.id !== W.id; }); db.responses = db.responses.filter(function (r) { return r.formId !== W.id; }); C.save(); S.work = null; A.dirty = null; location.hash = '#forms';
+        var db = A.db(); db.forms = db.forms.filter(function (f) { return f.id !== W.id; }); db.responses = db.responses.filter(function (r) { return r.formId !== W.id; }); db.settings.slides = (db.settings.slides || []).filter(function (x) { return x.form !== W.id; }); C.save(); S.work = null; A.dirty = null; location.hash = '#forms';
       }, true);
     };
   };
 
   /* ======================= SITE SECTIONS ======================= */
-  A.state.site = { tab: 'home', lang: 'ar', open: { hero: true } };
+  A.state.site = { tab: 'home', lang: 'ar', open: { hero: true }, custom: {} };
   A.pages.site = function () {
     var S = A.state.site, d = A.db();
     if (!S.work) S.work = { settings: A.clone(d.settings), programs: A.clone(d.programs) };
     var W = S.work, st = W.settings, L = S.lang, dir = L === 'ar' ? 'rtl' : 'ltr';
     function changes() { var n = 0; if (JSON.stringify(st) !== JSON.stringify(d.settings)) n++; if (JSON.stringify(W.programs) !== JSON.stringify(d.programs)) n++; return n; }
     A.dirty = function () { return changes() > 0; };
-    function inp(path, label, opts) { opts = opts || {}; var v = get(path); return '<label class="f"><span>' + label + (opts.l === false ? '' : ' <span class="muted small">(' + LBL[L] + ')</span>') + '</span>' + (opts.area ? '<textarea rows="' + (opts.rows || 3) + '" data-path="' + path + '" dir="' + (opts.l === false ? 'auto' : dir) + '">' + esc(v || '') + '</textarea>' : '<input type="' + (opts.type || 'text') + '" data-path="' + path + '" dir="' + (opts.l === false ? (opts.ltr ? 'ltr' : 'auto') : dir) + '" value="' + esc(v || '') + '">') + '</label>'; }
+    function inp(path, label, opts) { opts = opts || {}; var v = get(path), ph = opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : ''; return '<label class="f"><span>' + label + (opts.l === false ? '' : ' <span class="muted small">(' + LBL[L] + ')</span>') + '</span>' + (opts.area ? '<textarea rows="' + (opts.rows || 3) + '" data-path="' + path + '" dir="' + (opts.l === false ? 'auto' : dir) + '"' + ph + '>' + esc(v || '') + '</textarea>' : '<input type="' + (opts.type || 'text') + '" data-path="' + path + '" dir="' + (opts.l === false ? (opts.ltr ? 'ltr' : 'auto') : dir) + '" value="' + esc(v || '') + '"' + ph + '>') + '</label>'; }
     function get(path) { var p = path.split('.'), o = W; for (var i = 0; i < p.length; i++) { o = o[p[i] === '$L' ? L : p[i]]; if (o == null) return ''; } return o; }
     function set(path, v) { var p = path.split('.'), o = W; for (var i = 0; i < p.length - 1; i++) o = o[p[i] === '$L' ? L : p[i]]; o[p[p.length - 1] === '$L' ? L : p[p.length - 1]] = v; }
     function pic(path, label) { var v = get(path); return '<div class="pic"><span class="lbl-sm" style="margin:0">' + label + '</span><div class="upload" data-pic="' + path + '" role="button" tabindex="0" style="min-height:140px">' + (v ? '<img src="' + C.src(v) + '" alt=""><button type="button" class="btn btn-sm rm" data-rmpic="' + path + '">' + T('إزالة', 'Retirer') + '</button>' : '<b>' + T('اضغط لرفع صورة', 'Cliquez pour ajouter') + '</b>') + '</div></div>'; }
-    var NAMES = { hero: [T('الواجهة الرئيسية', 'Bandeau principal'), ''], stats: [T('أثرنا بالأرقام', 'Notre impact en chiffres'), ''], events: [T('فعاليات وطلبات', 'Activités et demandes'), T('يُملأ تلقائياً بالنماذج المفعّل فيها «إظهار في الرئيسية»', 'Rempli automatiquement avec les formulaires « affichés sur l’accueil »')], news: [T('آخر الأخبار', 'Dernières actualités'), T('يُملأ تلقائياً من قسم الأخبار', 'Rempli automatiquement depuis les actualités')], programs: [T('برامجنا', 'Nos programmes'), T('6 بطاقات — تُعدَّل من تبويب «برامجنا»', '6 cartes — modifiables dans l’onglet « Nos programmes »')], principles: [T('المبادئ الأساسية السبعة', 'Les sept Principes'), T('نص ثابت مع زر «من نحن»', 'Texte fixe avec bouton « Qui sommes-nous »')], cta: [T('دعوة للتطوع', 'Appel aux bénévoles'), T('العنوان، النص، الزر', 'Titre, texte, bouton')], contact: [T('اتصل بنا', 'Contact'), T('الخريطة ونموذج الرسائل — المعلومات من العمود الجانبي', 'Plan et formulaire — coordonnées dans la colonne de droite')] };
+    var NAMES = { hero: [T('الواجهة الرئيسية (شرائح)', 'Bandeau principal (diapositives)'), T('شرائح تتغيّر تلقائياً. الشريحة رسالة بأزرار، أو نشاط بالتسجيل يأخذ استمارته من «النماذج والفعاليات».', 'Diapositives qui défilent : un message avec boutons, ou une activité avec son formulaire d’inscription.')], events: [T('فعاليات وطلبات', 'Activités et demandes'), T('يُملأ تلقائياً بالنماذج المفعّل فيها «إظهار في الرئيسية»', 'Rempli automatiquement avec les formulaires « affichés sur l’accueil »')], news: [T('آخر الأخبار', 'Dernières actualités'), T('يُملأ تلقائياً من قسم الأخبار', 'Rempli automatiquement depuis les actualités')], programs: [T('برامجنا', 'Nos programmes'), T('6 بطاقات — تُعدَّل من تبويب «برامجنا»', '6 cartes — modifiables dans l’onglet « Nos programmes »')], principles: [T('المبادئ الأساسية السبعة', 'Les sept Principes'), T('نص ثابت مع زر «من نحن»', 'Texte fixe avec bouton « Qui sommes-nous »')], cta: [T('دعوة للتطوع', 'Appel aux bénévoles'), T('العنوان، النص، الزر', 'Titre, texte, bouton')], contact: [T('اتصل بنا', 'Contact'), T('الخريطة ونموذج الرسائل — المعلومات من العمود الجانبي', 'Plan et formulaire — coordonnées dans la colonne de droite')] };
+    var evForms = d.forms.filter(function (f) { return f.kind === 'event'; });
+    var LINKS = [['volunteer.html', T('استمارة التطوع', 'Formulaire bénévole')], ['about.html', T('من نحن', 'Qui sommes-nous')], ['programs.html', T('برامجنا', 'Nos programmes')], ['news.html', T('الأخبار', 'Actualités')], ['index.html#contact', T('اتصل بنا', 'Contact')]]
+      .concat(evForms.map(function (f) { return ['event.html?id=' + f.id, T('نشاط: ', 'Activité : ') + A.tl(f.title)]; }))
+      .concat(d.news.filter(function (n) { return n.status !== 'draft'; }).slice(0, 12).map(function (n) { return ['article.html?id=' + n.id, T('خبر: ', 'Article : ') + A.tl(n.title)]; }));
+    function linkSel(k, which) {
+      var key = k + '_' + which, v = st.slides[k]['link' + which] || '', known = LINKS.some(function (o) { return o[0] === v; }), custom = S.custom[key] || (v && !known);
+      return '<label class="f">' + T('يفتح', 'Ouvre') + '<select data-sllink="' + k + '.' + which + '">' + LINKS.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (!custom && o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') +
+        '<option value="__custom"' + (custom ? ' selected' : '') + '>' + T('رابط آخر…', 'Autre lien…') + '</option></select></label>' +
+        (custom ? inp('settings.slides.' + k + '.link' + which, T('الرابط', 'Lien'), { l: false, ltr: true, ph: 'https://…' }) : '');
+    }
+    function slideState(sl) {
+      if (sl.type !== 'activity') return A.chip('draft', T('رسالة', 'Message'));
+      var f = C.form(sl.form);
+      if (!f) return A.chip('refused', T('النشاط محذوف', 'Activité supprimée'));
+      var eff = f.status === 'hidden' ? 'hidden' : C.effectiveStatus(f);
+      return A.chip('editor', T('نشاط', 'Activité')) + ' ' + (eff === 'open' ? A.chip('open', T('التسجيل مفتوح', 'Inscriptions ouvertes')) : eff === 'closed' ? A.chip('closed', T('التسجيل مغلق', 'Inscriptions closes')) : A.chip('hidden', T('النشاط مخفي — لن تظهر الشريحة', 'Activité masquée — non affichée')));
+    }
+    function slidesEditor() {
+      var secsOpt = [[5, T('5 ثوانٍ', '5 s')], [7, T('7 ثوانٍ', '7 s')], [10, T('10 ثوانٍ', '10 s')], [0, T('بدون تمرير تلقائي', 'Pas de défilement auto')]];
+      return '<div class="sitesec-bd" style="flex-direction:column;gap:10px">' +
+        '<div class="sl-top"><span>' + T('كل شريحة تبقى', 'Durée par diapositive') + '</span><select data-path="settings.slideSeconds" data-num="1" style="width:auto">' + secsOpt.map(function (o) { return '<option value="' + o[0] + '"' + ((+st.slideSeconds || 0) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+        (st.slides.length ? '' : '<div class="info-box">' + T('لا توجد شرائح. أضف شريحة ليظهر القسم في الموقع.', 'Aucune diapositive : ajoutez-en une pour afficher le bandeau.') + '</div>') +
+        st.slides.map(function (sl, k) {
+          var f = sl.type === 'activity' ? C.form(sl.form) : null, img = sl.image || (f && f.cover), op = S.open['sl_' + sl.id];
+          var title = A.tl(sl.title) || (f ? A.tl(f.title) : '') || T('بدون عنوان', 'Sans titre');
+          var hd = '<div class="sl-hd"><span class="mv-btns"><button type="button" data-slmv="' + k + '.-1"' + (k ? '' : ' disabled') + ' aria-label="' + T('نقل للأعلى', 'Monter') + '">' + A.ICONS.up + '</button><button type="button" data-slmv="' + k + '.1"' + (k < st.slides.length - 1 ? '' : ' disabled') + ' aria-label="' + T('نقل للأسفل', 'Descendre') + '">' + A.ICONS.down + '</button></span>' +
+            '<span class="sl-thumb">' + (img ? '<img src="' + C.src(img) + '" alt="">' : '') + '</span><div class="grow" style="min-width:0"><b class="sl-t">' + esc(title) + '</b><div class="sl-st">' + slideState(sl) + '</div></div>' +
+            '<button class="btn btn-sm btn-ghost" data-toggle="sl_' + sl.id + '">' + (op ? T('إغلاق', 'Fermer') : T('تعديل', 'Modifier')) + '</button>' +
+            '<button type="button" class="switch" role="switch" data-slon="' + k + '" aria-checked="' + !!sl.on + '" aria-label="' + T('إظهار الشريحة', 'Afficher la diapositive') + '"></button>' +
+            '<button type="button" class="icon-btn" data-sldel="' + k + '" aria-label="' + T('حذف الشريحة', 'Supprimer la diapositive') + '">' + A.ICONS.x + '</button></div>';
+          var bd = '';
+          if (op && sl.type === 'activity') {
+            bd = '<div class="sl-bd"><div class="grow"><label class="f">' + T('النشاط', 'Activité') + '<select data-slform="' + k + '">' + evForms.map(function (x) { return '<option value="' + x.id + '"' + (x.id === sl.form ? ' selected' : '') + '>' + esc(A.tl(x.title)) + (x.status === 'hidden' ? ' — ' + T('مخفي', 'masqué') : '') + '</option>'; }).join('') + '</select></label>' +
+              '<div class="info-box">' + T('العنوان والنص والموعد والمكان وعدد الأماكن تُؤخذ تلقائياً من النشاط، والزر يفتح استمارته. اكتب هنا فقط إن أردت نصاً مختلفاً في الشريحة.', 'Titre, texte, date, lieu et places viennent de l’activité ; le bouton ouvre son formulaire. Remplissez ces champs seulement pour un texte différent.') + (f ? ' <a href="#forms/' + f.id + '">' + T('تعديل النشاط', 'Modifier l’activité') + ' ' + A.ARROW + '</a>' : '') + '</div>' +
+              inp('settings.slides.' + k + '.title.$L', T('العنوان', 'Titre'), { ph: f ? A.tl(f.title) : '' }) + inp('settings.slides.' + k + '.text.$L', T('النص', 'Texte'), { area: true, rows: 2, ph: f ? A.tl(f.desc) : '' }) +
+              inp('settings.slides.' + k + '.btn1.$L', T('نص الزر', 'Texte du bouton'), { ph: f && f.type === 'request' ? T('قدّم طلبك', 'Déposer une demande') : T('سجّل الآن', 'S’inscrire') }) + '</div>' +
+              '<div class="pic"><span class="lbl-sm" style="margin:0">' + T('الصورة', 'Image') + '</span><div class="upload" data-pic="settings.slides.' + k + '.image" role="button" tabindex="0" style="min-height:140px">' +
+              (sl.image ? '<img src="' + C.src(sl.image) + '" alt=""><button type="button" class="btn btn-sm rm" data-rmpic="settings.slides.' + k + '.image">' + T('إزالة', 'Retirer') + '</button>' : f && f.cover ? '<img src="' + C.src(f.cover) + '" alt=""><span class="upl-note">' + T('صورة النشاط · اضغط للتغيير', 'Image de l’activité · cliquer pour changer') + '</span>' : '<b>' + T('اضغط لرفع صورة', 'Cliquez pour ajouter') + '</b>') + '</div></div></div>';
+          } else if (op) {
+            bd = '<div class="sl-bd"><div class="grow">' + inp('settings.slides.' + k + '.title.$L', T('العنوان الكبير', 'Grand titre')) + inp('settings.slides.' + k + '.text.$L', T('النص', 'Texte'), { area: true }) +
+              '<div class="frow">' + inp('settings.slides.' + k + '.btn1.$L', T('الزر الأول', 'Bouton 1'), { ph: T('اتركه فارغاً لإخفائه', 'Vide = pas de bouton') }) + '<div class="f">' + linkSel(k, 1) + '</div></div>' +
+              '<div class="frow">' + inp('settings.slides.' + k + '.btn2.$L', T('الزر الثاني', 'Bouton 2'), { ph: T('اتركه فارغاً لإخفائه', 'Vide = pas de bouton') }) + '<div class="f">' + linkSel(k, 2) + '</div></div></div>' +
+              pic('settings.slides.' + k + '.image', T('الصورة', 'Image')) + '</div>';
+          }
+          return '<div class="sl-item' + (sl.on ? '' : ' off') + '">' + hd + bd + '</div>';
+        }).join('') +
+        '<div class="sl-add"><button type="button" class="btn btn-sm" data-addslide="message">+ ' + T('شريحة رسالة', 'Diapositive message') + '</button><button type="button" class="btn btn-sm" data-addslide="activity"' + (evForms.length ? '' : ' disabled') + '>+ ' + T('شريحة نشاط بالتسجيل', 'Diapositive activité') + '</button></div></div>';
+    }
     var tabBody = '';
     if (S.tab === 'home') {
       tabBody = '<p class="muted" style="margin-bottom:12px">' + T('غيّر ترتيب الأقسام بالأسهم، واستعمل المفتاح لإخفاء قسم أو إظهاره.', 'Réordonnez les sections avec les flèches et masquez-les avec l’interrupteur.') + '</p>' + st.sections.map(function (sec, i) {
-        var nm = NAMES[sec.key], open = S.open[sec.key], editable = ['hero', 'stats', 'cta', 'news'].indexOf(sec.key) >= 0;
+        var nm = NAMES[sec.key], open = S.open[sec.key], editable = ['hero', 'cta', 'news'].indexOf(sec.key) >= 0;
         var bd = '';
-        if (open && sec.key === 'hero') bd = '<div class="sitesec-bd"><div class="grow">' + inp('settings.hero.title.$L', T('العنوان الكبير', 'Grand titre')) + inp('settings.hero.text.$L', T('النص', 'Texte'), { area: true }) + '<div class="frow">' + inp('settings.hero.btn1.$L', T('الزر الأول', 'Bouton 1')) + inp('settings.hero.btn2.$L', T('الزر الثاني', 'Bouton 2')) + '</div></div>' + pic('settings.hero.image', T('الصورة', 'Image')) + '</div>';
-        if (open && sec.key === 'stats') bd = '<div class="sitesec-bd"><div class="grow">' + st.stats.map(function (s, k) { return '<div class="stat-row"><input class="inp" data-path="settings.stats.' + k + '.n" value="' + esc(s.n) + '" aria-label="' + T('الرقم', 'Chiffre') + '" dir="ltr"><input class="inp" data-path="settings.stats.' + k + '.label.$L" value="' + esc(s.label[L] || '') + '" dir="' + dir + '" aria-label="' + T('الوصف', 'Libellé') + '"></div>'; }).join('') + '</div>' + pic('settings.impactImage', T('صورة الخلفية', 'Image de fond')) + '</div>';
+        if (open && sec.key === 'hero') bd = slidesEditor();
         if (open && sec.key === 'cta') bd = '<div class="sitesec-bd"><div class="grow">' + inp('settings.cta.title.$L', T('العنوان', 'Titre')) + inp('settings.cta.text.$L', T('النص', 'Texte'), { area: true, rows: 2 }) + inp('settings.cta.btn.$L', T('الزر', 'Bouton')) + '</div></div>';
         if (open && sec.key === 'news') bd = '<div class="sitesec-bd"><label class="f" style="max-width:200px">' + T('عدد الأخبار المعروضة', 'Nombre d’actualités') + '<select data-path="settings.newsCount" data-num="1"><option' + (st.newsCount == 4 ? ' selected' : '') + '>4</option><option' + (st.newsCount == 6 ? ' selected' : '') + '>6</option></select></label></div>';
         var link = sec.key === 'events' ? '<a class="link" href="#forms">' + T('إدارة', 'Gérer') + ' ' + A.ARROW + '</a>' : sec.key === 'programs' ? '<button class="link" data-tab="programs">' + T('تعديل', 'Modifier') + '</button>' : '';
@@ -402,6 +457,18 @@
     each('[data-up]', function (b) { b.onclick = function () { var i = +b.dataset.up, x = st.sections.splice(i, 1)[0]; st.sections.splice(i - 1, 0, x); rer(); }; });
     each('[data-dn]', function (b) { b.onclick = function () { var i = +b.dataset.dn, x = st.sections.splice(i, 1)[0]; st.sections.splice(i + 1, 0, x); rer(); }; });
     each('[data-pic]', function (el) { el.onclick = function (e) { var rm = e.target.closest('[data-rmpic]'); if (rm) { set(rm.dataset.rmpic, null); rer(); return; } A.pickImage(function (url) { set(el.dataset.pic, url); rer(); }); }; });
+    each('[data-slon]', function (b) { b.onclick = function () { var x = st.slides[+b.dataset.slon]; x.on = !x.on; rer(); }; });
+    each('[data-slmv]', function (b) { b.onclick = function () { var p = b.dataset.slmv.split('.'), i = +p[0], j = i + (+p[1]), x = st.slides[i]; st.slides[i] = st.slides[j]; st.slides[j] = x; rer(); }; });
+    each('[data-sldel]', function (b) { b.onclick = function () { st.slides.splice(+b.dataset.sldel, 1); rer(); }; });
+    each('[data-slform]', function (el) { el.onchange = function () { st.slides[+el.dataset.slform].form = el.value; rer(); }; });
+    each('[data-sllink]', function (el) { el.onchange = function () { var p = el.dataset.sllink.split('.'), key = p[0] + '_' + p[1]; if (el.value === '__custom') { S.custom[key] = true; st.slides[+p[0]]['link' + p[1]] = ''; } else { S.custom[key] = false; st.slides[+p[0]]['link' + p[1]] = el.value; } rer(); }; });
+    each('[data-addslide]', function (b) { b.onclick = function () {
+      var Lx = C.L, id = 'sl' + C.uid(), act = b.dataset.addslide === 'activity';
+      var pickF = evForms.filter(function (f) { return f.status !== 'hidden'; })[0] || evForms[0];
+      st.slides.push(act ? { id: id, type: 'activity', on: true, form: pickF ? pickF.id : '', image: null, title: Lx('', '', ''), text: Lx('', '', ''), btn1: Lx('', '', '') }
+        : { id: id, type: 'message', on: true, image: null, title: Lx('', '', ''), text: Lx('', '', ''), btn1: Lx('', '', ''), link1: 'volunteer.html', btn2: Lx('', '', ''), link2: '' });
+      S.open['sl_' + id] = true; S.open.hero = true; rer();
+    }; });
     each('[data-addrow]', function (b) { b.onclick = function () { var Lx = C.L; if (b.dataset.addrow === 'timeline') st.about.timeline.push({ year: Lx('', '', ''), text: Lx('', '', '') }); else st.about.team.push({ name: Lx('', '', ''), role: Lx('', '', ''), photo: null }); rer(); }; });
     each('[data-delrow]', function (b) { b.onclick = function () { var p = b.dataset.delrow.split('.'); st.about[p[0]].splice(+p[1], 1); rer(); }; });
     each('[data-mvrow]', function (b) { b.onclick = function () { var p = b.dataset.mvrow.split('.'), arr = st.about[p[0]], i = +p[1], j = i + (+p[2]); var x = arr[i]; arr[i] = arr[j]; arr[j] = x; rer(); }; });

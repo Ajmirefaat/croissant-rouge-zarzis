@@ -105,6 +105,69 @@
       '<h3>' + txe(f.title) + '</h3>' + (dl ? '<dl class="dl">' + dl + '</dl>' : '<p>' + txe(f.desc) + '</p>') + '<div class="ev-foot">' + foot + '</div></article>';
   }
 
+  /* ---------- home slides ---------- */
+  var CHEV = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
+  function slideData(sl) {
+    if (!sl || !sl.on) return null;
+    if (sl.type === 'activity') {
+      var f = C.form(sl.form);
+      if (!f || f.kind !== 'event' || f.status === 'hidden') return null;
+      var st = C.effectiveStatus(f), pl = placesInfo(f), href = 'event.html?id=' + encodeURIComponent(f.id), dl = '';
+      if (tx(f.when) && f.type !== 'request') dl += '<div><dt>' + t('lbl_date') + '</dt><dd class="num">' + txe(f.when) + '</dd></div>';
+      if (tx(f.place)) dl += '<div><dt>' + t('lbl_place') + '</dt><dd>' + txe(f.place) + '</dd></div>';
+      if (pl && st === 'open') dl += '<div><dt>' + t('lbl_places') + '</dt><dd class="num">' + t('places_left', { n: pl.left, t: pl.total }) + '</dd></div>';
+      return {
+        act: true, image: sl.image || f.cover,
+        title: tx(sl.title) ? txe(sl.title) : txe(f.title), text: tx(sl.text) ? txe(sl.text) : txe(f.desc),
+        top: '<div class="hero-tags"><span class="htag">' + typeLabel(f) + '</span><span class="htag ' + (st === 'open' ? 'ok' : 'off') + '">' + (st === 'open' ? (f.type === 'request' && !f.deadline ? t('st_allyear') : t('st_open')) : t('st_closed')) + '</span></div>',
+        meta: dl ? '<dl class="hero-dl">' + dl + '</dl>' : '',
+        btns: st === 'open'
+          ? '<a class="btn btn-white" href="' + href + '#evMain">' + (tx(sl.btn1) ? txe(sl.btn1) : t(f.type === 'request' ? 'send_request' : 'register_now')) + '</a><a class="btn btn-ghost-light" href="' + href + '">' + t('details') + '</a>'
+          : '<a class="btn btn-ghost-light" href="' + href + '">' + t('details') + '</a>'
+      };
+    }
+    var b = '';
+    if (tx(sl.btn1)) b += '<a class="btn btn-white" href="' + esc(sl.link1 || 'volunteer.html') + '">' + txe(sl.btn1) + '</a>';
+    if (tx(sl.btn2)) b += '<a class="btn btn-ghost-light" href="' + esc(sl.link2 || 'about.html') + '">' + txe(sl.btn2) + '</a>';
+    if (!tx(sl.title) && !tx(sl.text)) return null;
+    return { image: sl.image, title: txe(sl.title), text: txe(sl.text), top: '', meta: '', btns: b };
+  }
+  function wireSlider() {
+    var el = document.getElementById('hero'); if (!el || !el.classList.contains('many')) return;
+    var slides = el.querySelectorAll('.slide'), bars = el.querySelectorAll('.sbar'), cnt = el.querySelector('.cnt b'), n = slides.length, cur = 0;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, secs = +D.settings.slideSeconds || 0;
+    if (secs && !reduce) { el.classList.add('auto'); el.style.setProperty('--secs', secs + 's'); }
+    function go(i) {
+      cur = (i + n) % n;
+      for (var k = 0; k < n; k++) {
+        var on = k === cur;
+        slides[k].classList.toggle('on', on);
+        if (on) { slides[k].removeAttribute('aria-hidden'); slides[k].removeAttribute('inert'); } else { slides[k].setAttribute('aria-hidden', 'true'); slides[k].setAttribute('inert', ''); }
+        bars[k].classList.remove('on', 'done'); bars[k].removeAttribute('aria-current');
+        if (k < cur) bars[k].classList.add('done');
+      }
+      void bars[cur].offsetWidth; bars[cur].classList.add('on'); bars[cur].setAttribute('aria-current', 'true');
+      cnt.textContent = (cur < 9 ? '0' : '') + (cur + 1);
+    }
+    el.addEventListener('click', function (e) {
+      var g = e.target.closest('[data-go]'), st = e.target.closest('[data-step]');
+      if (g) go(+g.getAttribute('data-go')); else if (st) go(cur + +st.getAttribute('data-step'));
+    });
+    el.addEventListener('animationend', function (e) { if (e.target.parentNode && e.target.parentNode.classList.contains('on') && e.target.parentNode.classList.contains('sbar')) go(cur + 1); });
+    el.addEventListener('keydown', function (e) {
+      if (e.target.closest('input,textarea,select')) return;
+      if (e.key === 'ArrowLeft') { go(cur + (rtl ? 1 : -1)); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { go(cur + (rtl ? -1 : 1)); e.preventDefault(); }
+    });
+    var x0 = null, y0 = 0;
+    el.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener('touchend', function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(cur + ((dx > 0) === rtl ? 1 : -1));
+    });
+    document.addEventListener('visibilitychange', function () { el.classList.toggle('paused', document.hidden); });
+  }
+
   /* ---------- news helpers ---------- */
   function published() {
     var today = new Date().toISOString().slice(0, 10);
@@ -123,15 +186,20 @@
     var s = D.settings, out = '';
     var blocks = {
       hero: function () {
-        return '<section class="wrap"><div class="hero"><div class="hero-red"><h1>' + txe(s.hero.title) + '</h1><p>' + txe(s.hero.text) + '</p>' +
-          '<div class="hero-btns"><a class="btn btn-white" href="volunteer.html">' + txe(s.hero.btn1) + '</a><a class="btn btn-ghost-light" href="about.html">' + txe(s.hero.btn2) + '</a></div></div>' +
-          '<div class="hero-pic">' + slot(s.hero.image, t('photo_field')) + '</div></div></section>';
-      },
-      stats: function () {
-        return '<section class="impact"><div class="impact-bg">' + (s.impactImage ? '<img src="' + s.impactImage + '" alt="">' : esc(t('photo_team'))) + '</div><div class="impact-veil"></div>' +
-          '<div class="wrap impact-in"><h2 class="h2s">' + t('impact') + '</h2><div class="stats">' +
-          s.stats.map(function (x) { return '<div class="stat"><b class="num">' + esc(x.n) + '</b><span>' + txe(x.label) + '</span></div>'; }).join('') +
-          '</div><div class="impact-more"><a class="btn btn-ghost-dark btn-sm" href="programs.html">' + t('discover_programs') + '</a></div></div></section>';
+        var list = (s.slides || []).map(slideData).filter(Boolean);
+        if (!list.length) return '';
+        var many = list.length > 1, n = list.length;
+        return '<section class="wrap"><div class="slider' + (many ? ' many' : '') + '" id="hero" role="region" aria-roledescription="carousel" aria-label="' + t('slides_label') + '">' +
+          '<div class="slides">' + list.map(function (x, i) {
+            var h = i ? 'h2' : 'h1';
+            return '<div class="slide' + (i ? '' : ' on') + (x.act ? ' act' : '') + '" role="group" aria-roledescription="slide" aria-label="' + t('slide_n', { n: i + 1, t: n }) + '"' + (i ? ' aria-hidden="true" inert' : '') + '>' +
+              '<div class="hero-red">' + x.top + '<' + h + ' class="hero-h">' + x.title + '</' + h + '>' + (x.text ? '<p>' + x.text + '</p>' : '') + x.meta + (x.btns ? '<div class="hero-btns">' + x.btns + '</div>' : '') + '</div>' +
+              '<div class="hero-pic">' + slot(x.image, t('photo_field')) + '</div></div>';
+          }).join('') + '</div>' +
+          (many ? '<div class="hero-ctl"><div class="bars">' + list.map(function (x, i) { return '<button type="button" class="sbar' + (i ? '' : ' on') + '" data-go="' + i + '" aria-label="' + t('slide_n', { n: i + 1, t: n }) + '"' + (i ? '' : ' aria-current="true"') + '><i></i></button>'; }).join('') + '</div>' +
+            '<span class="cnt num" aria-hidden="true"><b>01</b> / ' + (n < 10 ? '0' : '') + n + '</span>' +
+            '<button type="button" class="hc" data-step="-1" aria-label="' + t('slide_prev') + '">' + CHEV + '</button><button type="button" class="hc nx" data-step="1" aria-label="' + t('slide_next') + '">' + CHEV + '</button></div>' : '') +
+          '</div></section>';
       },
       events: function () {
         var list = D.forms.filter(function (f) { return f.kind === 'event' && f.showHome && f.status !== 'hidden'; });
@@ -172,6 +240,7 @@
     s.sections.forEach(function (sec) { if (sec.on && blocks[sec.key]) out += blocks[sec.key](); });
     pageTitle(t('nav_home'));
     mount('home', out + '<div class="main-end" style="height:0"></div>');
+    wireSlider();
     var cf = document.getElementById('contactForm');
     if (cf) cf.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -396,6 +465,7 @@
       });
     }
     show();
+    if (location.hash === '#evMain') setTimeout(function () { main.scrollIntoView({ block: 'start' }); }, 60);
   };
 
   pages.email = function () {

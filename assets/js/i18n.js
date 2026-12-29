@@ -23,7 +23,10 @@ window.CRZ_I18N = {
   photo_group: ['صورة جماعية للمتطوعين', 'Photo de groupe des bénévoles', 'Group photo of volunteers'],
   photo_course: ['صورة الدورة', 'Photo de l’activité', 'Activity photo'],
 
-  impact: ['أثرنا في جرجيس', 'Notre impact à Zarzis', 'Our impact in Zarzis'],
+  slides_label: ['أبرز الأخبار والأنشطة', 'À la une', 'Highlights'],
+  slide_n: ['الشريحة {n} من {t}', 'Diapositive {n} sur {t}', 'Slide {n} of {t}'],
+  slide_prev: ['الشريحة السابقة', 'Diapositive précédente', 'Previous slide'],
+  slide_next: ['الشريحة التالية', 'Diapositive suivante', 'Next slide'],
   discover_programs: ['اكتشف برامجنا', 'Découvrir nos programmes', 'Explore our programs'],
   events_title: ['فعاليات وطلبات', 'Activités et demandes', 'Activities and requests'],
   events_sub: ['سجّل في دوراتنا وأنشطتنا، أو قدّم طلبك مباشرة', 'Inscrivez-vous à nos formations et activités, ou déposez votre demande', 'Sign up for our courses and activities, or send your request'],

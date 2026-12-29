@@ -9,7 +9,7 @@
   function val(f, v) {
     if (v == null || v === '') return '';
     if (f.type === 'radio' || f.type === 'select') { var o = f.options[v]; return o ? bi(o) : ''; }
-    if (f.type === 'date') return esc(C.fmtShort(v));
+    if (f.type === 'date') return /^\d{4}-\d{2}-\d{2}/.test(v) ? esc(C.fmtShort(v)) : esc(v);
     var ltr = f.type === 'email' || f.type === 'tel' || f.type === 'number' || f.ltr;
     return ltr ? '<span dir="ltr">' + esc(v) + '</span>' : esc(v);
   }
