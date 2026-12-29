@@ -106,7 +106,7 @@
   }
 
   /* ---------- home slides ---------- */
-  var CHEV = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
+  var CHEV = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
   function slideData(sl) {
     if (!sl || !sl.on) return null;
     if (sl.type === 'activity') {
@@ -134,7 +134,7 @@
   }
   function wireSlider() {
     var el = document.getElementById('hero'); if (!el || !el.classList.contains('many')) return;
-    var slides = el.querySelectorAll('.slide'), bars = el.querySelectorAll('.sbar'), cnt = el.querySelector('.cnt b'), n = slides.length, cur = 0;
+    var slides = el.querySelectorAll('.slide'), bars = el.querySelectorAll('.sbar'), n = slides.length, cur = 0;
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, secs = +D.settings.slideSeconds || 0;
     if (secs && !reduce) { el.classList.add('auto'); el.style.setProperty('--secs', secs + 's'); }
     function go(i) {
@@ -143,11 +143,10 @@
         var on = k === cur;
         slides[k].classList.toggle('on', on);
         if (on) { slides[k].removeAttribute('aria-hidden'); slides[k].removeAttribute('inert'); } else { slides[k].setAttribute('aria-hidden', 'true'); slides[k].setAttribute('inert', ''); }
-        bars[k].classList.remove('on', 'done'); bars[k].removeAttribute('aria-current');
-        if (k < cur) bars[k].classList.add('done');
+        bars[k].classList.remove('on', 'past'); bars[k].removeAttribute('aria-current');
+        if (k < cur) bars[k].classList.add('past');
       }
       void bars[cur].offsetWidth; bars[cur].classList.add('on'); bars[cur].setAttribute('aria-current', 'true');
-      cnt.textContent = (cur < 9 ? '0' : '') + (cur + 1);
     }
     el.addEventListener('click', function (e) {
       var g = e.target.closest('[data-go]'), st = e.target.closest('[data-step]');
@@ -196,9 +195,8 @@
               '<div class="hero-red">' + x.top + '<' + h + ' class="hero-h">' + x.title + '</' + h + '>' + (x.text ? '<p>' + x.text + '</p>' : '') + x.meta + (x.btns ? '<div class="hero-btns">' + x.btns + '</div>' : '') + '</div>' +
               '<div class="hero-pic">' + slot(x.image, t('photo_field')) + '</div></div>';
           }).join('') + '</div>' +
-          (many ? '<div class="hero-ctl"><div class="bars">' + list.map(function (x, i) { return '<button type="button" class="sbar' + (i ? '' : ' on') + '" data-go="' + i + '" aria-label="' + t('slide_n', { n: i + 1, t: n }) + '"' + (i ? '' : ' aria-current="true"') + '><i></i></button>'; }).join('') + '</div>' +
-            '<span class="cnt num" aria-hidden="true"><b>01</b> / ' + (n < 10 ? '0' : '') + n + '</span>' +
-            '<button type="button" class="hc" data-step="-1" aria-label="' + t('slide_prev') + '">' + CHEV + '</button><button type="button" class="hc nx" data-step="1" aria-label="' + t('slide_next') + '">' + CHEV + '</button></div>' : '') +
+          (many ? '<div class="hero-ctl">' + '<button type="button" class="hc" data-step="-1" aria-label="' + t('slide_prev') + '">' + CHEV + '</button><button type="button" class="hc nx" data-step="1" aria-label="' + t('slide_next') + '">' + CHEV + '</button>' +
+            '<div class="bars">' + list.map(function (x, i) { return '<button type="button" class="sbar' + (i ? '' : ' on') + '" data-go="' + i + '" aria-label="' + t('slide_n', { n: i + 1, t: n }) + '"' + (i ? '' : ' aria-current="true"') + '><i></i></button>'; }).join('') + '</div>' + '</div>' : '') +
           '</div></section>';
       },
       events: function () {

@@ -103,7 +103,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .slide { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 1fr; opacity: 0; visibility: hidden; transition: opacity .6s var(--ease), visibility 0s linear .6s; }
 .slide.on { opacity: 1; visibility: visible; transition: opacity .6s var(--ease), visibility 0s; }
 .hero-red { min-height: 560px; background: var(--red); color: #fff; padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; gap: 24px; min-width: 0; }
-.slider.many .hero-red { padding-bottom: 128px; }
+.slider.many .hero-red { padding-bottom: 104px; }
 .hero-h { font-family: var(--display); font-weight: 300; font-size: 52px; line-height: 1.3; }
 .slide.act .hero-h { font-size: 44px; }
 .hero-red p { font-size: 18px; line-height: 1.8; max-width: 460px; }
@@ -117,29 +117,27 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .hero-dl { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.32); max-width: 520px; }
 .hero-dl dt { font-size: 13px; }
 .hero-dl dd { margin: 2px 0 0; font-size: 16px; font-weight: 500; }
-.hero-ctl { position: absolute; z-index: 2; bottom: 40px; inset-inline-start: 56px; width: calc(50% - 112px); display: flex; align-items: center; gap: 16px; color: #fff; }
-.bars { flex: 1; display: flex; gap: 6px; min-width: 0; }
-.sbar { flex: 1; position: relative; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; }
-.sbar::before { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: rgba(255,255,255,.38); }
-.sbar i { position: relative; display: block; height: 3px; width: 0; border-radius: 2px; background: #fff; }
-.sbar.on i, .sbar.done i { width: 100%; }
+.hero-ctl { position: absolute; z-index: 2; bottom: 36px; inset-inline-start: 56px; display: flex; align-items: center; gap: 8px; color: #fff; }
+.bars { display: flex; gap: 5px; margin-inline-start: 10px; }
+.sbar { flex: none; width: 28px; position: relative; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; }
+.sbar::before { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; background: rgba(255,255,255,.38); }
+.sbar i { position: relative; display: block; height: 2px; width: 0; border-radius: 2px; background: #fff; }
+.sbar.on i, .sbar.past i { width: 100%; }
 .slider.auto .sbar.on i { width: 0; animation: barfill var(--secs, 7s) linear forwards; }
 .slider.auto:hover .sbar.on i, .slider.auto:has(:focus-visible) .sbar.on i, .slider.paused .sbar.on i { animation-play-state: paused; }
 @keyframes barfill { to { width: 100%; } }
 .sbar:focus-visible { outline-color: #fff; }
-.cnt { font-size: 14px; white-space: nowrap; direction: ltr; }
-.cnt b { font-weight: 500; }
-.hc { flex: none; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.66); background: transparent; color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color .16s var(--ease); }
+.hc { flex: none; width: 32px; height: 32px; border-radius: 999px; border: 1px solid rgba(255,255,255,.66); background: transparent; color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color .16s var(--ease); }
 .hc:hover { background: rgba(255,255,255,.14); }
 .hc:focus-visible { outline-color: #fff; }
 [dir=rtl] .hc:not(.nx) svg, [dir=ltr] .hc.nx svg { transform: scaleX(-1); }
 @media (prefers-reduced-motion: reduce) { .slide, .slide.on { transition: none; } }
-@media (max-width: 1100px) { .hero-h { font-size: 44px; } .slide.act .hero-h { font-size: 38px; } .hero-red { padding: 56px 40px; } .slider.many .hero-red { padding-bottom: 120px; } .hero-ctl { inset-inline-start: 40px; width: calc(50% - 80px); } }
+@media (max-width: 1100px) { .hero-h { font-size: 44px; } .slide.act .hero-h { font-size: 38px; } .hero-red { padding: 56px 40px; } .slider.many .hero-red { padding-bottom: 96px; } .hero-ctl { inset-inline-start: 40px; } }
 @media (max-width: 900px) {
   .slide { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .hero-pic { order: -1; min-height: 300px; }
   .hero-red { min-height: 0; justify-content: flex-start; }
-  .hero-ctl { bottom: 28px; inset-inline: 40px; width: auto; }
+  .hero-ctl { bottom: 28px; inset-inline-start: 40px; }
 }
 
 /* events */
@@ -403,12 +401,12 @@ fieldset.fs legend::before { content: ''; width: 8px; height: 8px; background: v
   .brand b { font-size: 13px; } .brand > span > span { font-size: 12px; }
   .langs a { min-width: 36px; padding: 0 8px; }
   .hero-red { padding: 32px 24px; gap: 20px; }
-  .slider.many .hero-red { padding-bottom: 100px; }
+  .slider.many .hero-red { padding-bottom: 84px; }
   .hero-h, .slide.act .hero-h { font-size: 32px; }
   .hero-red p { font-size: 16px; }
   .hero-pic { min-height: 240px; }
   .hero-dl { gap: 10px 28px; }
-  .hero-ctl { bottom: 22px; inset-inline: 24px; gap: 12px; }
+  .hero-ctl { bottom: 24px; inset-inline-start: 24px; }
   .hero-btns .btn { flex: 1 1 100%; }
   .sec { padding-top: 64px; }
   .grid-340, .cards, .pgrid, .mv { grid-template-columns: 1fr; }

@@ -279,14 +279,14 @@
         ]
       },
       volunteerPage: {
-        steps: [L('املأ الاستمارة وأرسلها', 'Remplissez et envoyez le formulaire', 'Fill in and send the form'), L('يراجع مسؤول المتطوعين طلبك ويتصل بك', 'Le responsable des bénévoles étudie votre demande et vous contacte', 'Our volunteer manager reviews your application and calls you'), L('تحضر جلسة تعريفية، ثم توقّع استمارتك المطبوعة بالمقر', 'Vous assistez à une séance d’accueil, puis signez votre fiche imprimée au local', 'You attend a welcome session, then sign your printed form at the office')],
+        steps: [L('املأ الاستمارة وأرسلها', 'Remplissez et envoyez le formulaire', 'Fill in and send the form'), L('يراجع مسؤول المتطوعين طلبك ويتصل بك', 'Le responsable des bénévoles étudie votre demande et vous contacte', 'Our volunteer manager reviews your application and calls you'), L('تحضر جلسة تعريفية بالمقر', 'Vous assistez à une séance d’accueil au local', 'You attend a welcome session at the office')],
         privacy: L('معطياتك الشخصية تُستعمل فقط لمتابعة طلب التطوع، ولا يطّلع عليها إلا المسؤولون المخوّلون', 'Vos données personnelles servent uniquement au suivi de votre demande et ne sont consultées que par les responsables habilités.', 'Your personal data is used only to follow up your application and is seen only by authorised staff.')
       },
       lastPublish: daysAgo(4, 17)
     };
 
     var outbox = [];
-    var db = { version: 3, refsV2: true, createdAt: now.toISOString(), programs: programs, news: news, forms: forms, responses: responses, messages: messages, users: users, activity: activity, outbox: outbox, settings: settings };
+    var db = { version: 3, refsV2: true, stepsV2: true, createdAt: now.toISOString(), programs: programs, news: news, forms: forms, responses: responses, messages: messages, users: users, activity: activity, outbox: outbox, settings: settings };
     // confirmation emails for the most recent seeded responses
     ['v12', 'v11', 't7'].forEach(function (rid) {
       var r = db.responses.filter(function (x) { return x.id === rid; })[0];
@@ -329,7 +329,7 @@
     try { var raw = localStorage.getItem(KEY); if (raw) db = JSON.parse(raw); } catch (e) { db = null; }
     if (db && db.version === 2) migrate2(db);
     if (!db || db.version !== 3) { db = seed(); persist(); }
-    if (fixRefs(db)) persist();
+    if (fixRefs(db) | fixSteps(db)) persist();
     return db;
   }
   /* v2 → v3: one banner becomes slides; the figures band is removed. Keeps everything else. */
@@ -359,6 +359,15 @@
       d.activity = swap(d.activity || []);
     });
     d.refsV2 = true; return true;
+  }
+  /* Volunteers no longer sign the printed form: drop that from step 3 (only if the text is still the original). */
+  function fixSteps(d) {
+    if (d.stepsV2) return false;
+    var st = d.settings && d.settings.volunteerPage && d.settings.volunteerPage.steps, x = st && st[2];
+    var old = { ar: 'تحضر جلسة تعريفية، ثم توقّع استمارتك المطبوعة بالمقر', fr: 'Vous assistez à une séance d’accueil, puis signez votre fiche imprimée au local', en: 'You attend a welcome session, then sign your printed form at the office' };
+    var nw = { ar: 'تحضر جلسة تعريفية بالمقر', fr: 'Vous assistez à une séance d’accueil au local', en: 'You attend a welcome session at the office' };
+    if (x) Object.keys(old).forEach(function (k) { if (x[k] === old[k]) x[k] = nw[k]; });
+    d.stepsV2 = true; return true;
   }
   function persist() {
     try { localStorage.setItem(KEY, JSON.stringify(db)); return true; }
