@@ -1,7 +1,7 @@
 /* Croissant-Rouge Zarzis — dashboard */
 :root {
   --ink: #1C1D21; --ink2: #5A5D66; --line: #E2E2DD; --line2: #EFEFEC; --bg: #F6F5F2; --ctl: #C9C9C3; --ctl2: #DCDCD7;
-  --red: #D7141A; --red-dk: #B00F14; --red-bg: #FBE6E4;
+  --red: #D83C3B; --red-dk: #B02D2C; --red-bg: #FBE8E7;
   --ok: #1F6B43; --ok-bg: #E6F2EA; --warn: #8A5A00; --warn-bg: #FCF1DC; --gray: #4A4D55; --gray-bg: #EEEEEC;
   --blue: #1D4E89; --blue-bg: #E3ECF7;
   --ease: cubic-bezier(.22,1,.36,1);
@@ -403,3 +403,17 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; text-align:
 .sl-add { display: flex; gap: 8px; flex-wrap: wrap; }
 .upl-note { position: absolute; inset-inline: 8px; bottom: 8px; z-index: 2; background: rgba(28,29,33,.78); color: #fff; font-size: 12px; padding: 4px 8px; border-radius: 4px; }
 @media (max-width: 720px) { .sl-hd { flex-wrap: wrap; } .sl-thumb { width: 56px; height: 40px; } }
+
+/* Arabic type scale (Alexandria) */
+html[lang="ar"] body { font-size: 13px; }
+html[lang="ar"] .btn { font-size: 13px; }
+html[lang="ar"] .topbar h1 { font-size: 20px; }
+html[lang="ar"] .card-hd h2, html[lang="ar"] .settings .hd h2 { font-size: 15.5px; }
+html[lang="ar"] .kpi .v { font-size: 32px; }
+html[lang="ar"] .welcome h2 { font-size: 24px; }
+html[lang="ar"] .panel-hd h2 { font-size: 18px; }
+html[lang="ar"] .login-side h1 { font-size: 40px; }
+html[lang="ar"] .login-side p { font-size: 15px; }
+html[lang="ar"] .login-main h2 { font-size: 22px; }
+html[lang="ar"] .modal-hd h2 { font-size: 16.5px; }
+html[lang="ar"] .sitesec-hd h2 { font-size: 14px; }

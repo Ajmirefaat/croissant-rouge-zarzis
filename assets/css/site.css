@@ -2,7 +2,7 @@
 :root {
   --ink: #1F1B16; --ink2: #5E554A; --muted: #6E665B; --slot: #E9E3D8; --cream: #EFE9DF; --off: #F7F4EE;
   --line: rgba(31,27,22,.12); --ctl: rgba(31,27,22,.16); --field: #958D81;
-  --red: #D7141A; --red-dk: #B00F14; --link: #B00F14;
+  --red: #D83C3B; --red-dk: #B02D2C; --link: #B02D2C;
   --dark: #1C1A18; --foot: #161513; --dtext: #EFE9DE; --dtext2: #AAA398; --dtext3: #8A847A;
   --ok-bg: #E6F2EA; --ok: #1F6B43;
   --ease: cubic-bezier(.22,1,.36,1);
@@ -15,7 +15,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #fff; color: var(--ink); font-family: var(--ar); font-size: 16px; line-height: 1.6; }
 img { max-width: 100%; display: block; }
 a { color: var(--link); }
-a:hover { color: #8E0B10; }
+a:hover { color: #8F2423; }
 h1, h2, h3, p { margin: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
 .num { font-variant-numeric: tabular-nums; }
@@ -227,6 +227,9 @@ fieldset.fs legend::before { content: ''; width: 8px; height: 8px; background: v
 .crumbs a { color: var(--muted); }
 .page-h1 { font-family: var(--display); font-weight: 300; font-size: 60px; line-height: 1.2; }
 .lead { font-size: 18px; line-height: 1.8; color: var(--ink2); }
+.ev-lead { font-size: 17px; }
+.vol-h1 { margin-top: 20px; font-size: 56px; }
+.feat-h { font-weight: 400; font-size: 32px; line-height: 1.4; }
 
 /* about */
 .about-hero { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
@@ -433,3 +436,44 @@ fieldset.fs legend::before { content: ''; width: 8px; height: 8px; background: v
 .fgrid > .span2 { grid-column: 1 / -1; }
 .form-err { background: #FBE6E4; color: var(--red-dk); padding: 12px 16px; font-size: 14px; font-weight: 500; }
 @media (max-width: 720px) { .fgrid { grid-template-columns: 1fr; } }
+
+/* Arabic type scale — Alexandria sets larger than Latin fonts at the same size */
+html[lang="ar"] body { font-size: 15px; }
+html[lang="ar"] .btn { font-size: 14px; }
+html[lang="ar"] .btn-lg { font-size: 15px; }
+html[lang="ar"] .nav-links a { font-size: 14px; }
+html[lang="ar"] .brand b { font-size: 14px; }
+html[lang="ar"] .brand > span > span { font-size: 12px; }
+html[lang="ar"] .h2s { font-size: 18px; }
+html[lang="ar"] .sec-sub { font-size: 15px; }
+html[lang="ar"] .hero-h { font-size: 42px; line-height: 1.35; }
+html[lang="ar"] .slide.act .hero-h { font-size: 36px; }
+html[lang="ar"] .hero-red p { font-size: 16px; }
+html[lang="ar"] .hero-dl dd { font-size: 15px; }
+html[lang="ar"] .ev h3, html[lang="ar"] .pcard h3, html[lang="ar"] .pbox h3 { font-size: 18px; }
+html[lang="ar"] .card h3, html[lang="ar"] .plist span:last-child { font-size: 17px; }
+html[lang="ar"] .mv h3, html[lang="ar"] fieldset.fs legend { font-size: 16px; }
+html[lang="ar"] .feat-body h3, html[lang="ar"] .feat-h { font-size: 28px; }
+html[lang="ar"] .band-dark h2, html[lang="ar"] .cta h2, html[lang="ar"] .part h2 { font-size: 30px; }
+html[lang="ar"] .cta p { font-size: 16px; }
+html[lang="ar"] .page-h1 { font-size: 48px; }
+html[lang="ar"] .vol-h1 { font-size: 46px; }
+html[lang="ar"] .lead, html[lang="ar"] .ev-lead { font-size: 16px; }
+html[lang="ar"] .timeline .yr { font-size: 24px; }
+html[lang="ar"] .partner h2, html[lang="ar"] .done h2 { font-size: 28px; }
+html[lang="ar"] .article h1 { font-size: 36px; }
+html[lang="ar"] .article .body { font-size: 16.5px; }
+html[lang="ar"] .article .body h2 { font-size: 22px; }
+html[lang="ar"] .steps h2 { font-size: 24px; }
+html[lang="ar"] .ev-head h1 { font-size: 42px; }
+html[lang="ar"] .closed-box h2, html[lang="ar"] .mail-body h1 { font-size: 26px; }
+html[lang="ar"] .fld { font-size: 13.5px; }
+@media (max-width: 1100px) { html[lang="ar"] .hero-h { font-size: 36px; } html[lang="ar"] .slide.act .hero-h { font-size: 32px; } }
+@media (max-width: 720px) {
+  html[lang="ar"] .hero-h, html[lang="ar"] .slide.act .hero-h { font-size: 28px; }
+  html[lang="ar"] .feat-body h3, html[lang="ar"] .feat-h { font-size: 22px; }
+  html[lang="ar"] .band-dark h2, html[lang="ar"] .cta h2, html[lang="ar"] .part h2 { font-size: 24px; }
+  html[lang="ar"] .page-h1, html[lang="ar"] .vol-h1, html[lang="ar"] .ev-head h1 { font-size: 32px; }
+  html[lang="ar"] .article h1 { font-size: 26px; }
+  html[lang="ar"] .timeline .yr { font-size: 20px; }
+}

@@ -307,7 +307,7 @@
         var feat = (!state.prog && !state.year && !q) ? (list.filter(function (n) { return n.pinned; })[0]) : null;
         var rest = list.filter(function (n) { return n !== feat; });
         if (feat) out += '<section style="margin-top:32px"><a class="feat-row" href="article.html?id=' + encodeURIComponent(feat.id) + '">' + slot(feat.cover, t('photo_news')) +
-          '<div class="feat-body"><div class="meta"><span class="tag tag-red">' + t('pinned') + '</span>' + progTag(feat.program) + '<span class="num">' + esc(C.fmtDate(feat.date, lang)) + '</span></div><h2 class="disp" style="font-weight:400;font-size:32px;line-height:1.4">' + txe(feat.title) + '</h2><p>' + txe(feat.summary) + '</p><div><span class="btn btn-red">' + t('read_news') + '</span></div></div></a></section>';
+          '<div class="feat-body"><div class="meta"><span class="tag tag-red">' + t('pinned') + '</span>' + progTag(feat.program) + '<span class="num">' + esc(C.fmtDate(feat.date, lang)) + '</span></div><h2 class="disp feat-h">' + txe(feat.title) + '</h2><p>' + txe(feat.summary) + '</p><div><span class="btn btn-red">' + t('read_news') + '</span></div></div></a></section>';
         out += '<section class="cards" style="margin-top:48px">' + rest.slice(0, state.shown).map(newsCard).join('') + '</section>';
         if (rest.length > state.shown) out += '<div class="center" style="margin-top:48px"><button class="btn btn-outline" type="button" id="more">' + t('load_more') + '</button></div>';
       }
@@ -408,7 +408,7 @@
     var form = C.form('volunteer'), vp = D.settings.volunteerPage;
     var preset = {}; var pp = params.get('program');
     if (pp) { var idx = D.programs.map(function (p) { return p.id; }).indexOf(pp); var pf = C.fieldByRole(form, 'program'); if (idx >= 0 && pf) preset[pf.id] = [idx]; }
-    var html = '<div class="wrap">' + crumbs([[t('nav_volunteer')]]) + '<h1 class="page-h1" style="margin-top:20px;font-size:56px">' + t('join_title') + '</h1>' +
+    var html = '<div class="wrap">' + crumbs([[t('nav_volunteer')]]) + '<h1 class="page-h1 vol-h1">' + t('join_title') + '</h1>' +
       '<div class="join"><aside><div class="steps"><h2>' + t('how_join') + '</h2><ol>' + vp.steps.map(function (s, i) { return '<li><span class="num">' + (i + 1) + '</span><span>' + txe(s) + '</span></li>'; }).join('') + '</ol></div><div class="privacy">' + txe(vp.privacy) + '</div></aside>' +
       '<div class="join-main" id="joinMain"></div></div></div>';
     pageTitle(t('join_title')); mount('volunteer', html);
@@ -443,7 +443,7 @@
     if (f.deadline) dl += '<div><dt>' + t('lbl_deadline_long') + '</dt><dd class="num">' + esc(C.fmtDate(f.deadline, lang)) + '</dd></div>';
     if (pl) dl += '<div><dt>' + t('lbl_places') + '</dt><dd><div class="bar"><div style="width:' + Math.round(Math.min(1, pl.taken / pl.total) * 100) + '%"></div></div><div class="bar-txt num">' + (pl.full ? t('places_full_long', { t: pl.total }) : t('places_left_long', { n: pl.left, t: pl.total })) + '</div></dd></div>';
     var html = '<div class="wrap">' + crumbs([[t('events_title'), 'index.html'], [tx(f.title)]]) +
-      '<section class="ev-head"><div class="txt"><div class="tags"><span class="tag">' + typeLabel(f) + '</span>' + progTag(f.program) + statusTag(f, st) + '</div><h1>' + txe(f.title) + '</h1><p class="lead" style="font-size:17px">' + txe(f.desc) + '</p>' + (dl ? '<dl class="ev-dl">' + dl + '</dl>' : '') + '</div>' +
+      '<section class="ev-head"><div class="txt"><div class="tags"><span class="tag">' + typeLabel(f) + '</span>' + progTag(f.program) + statusTag(f, st) + '</div><h1>' + txe(f.title) + '</h1><p class="lead ev-lead">' + txe(f.desc) + '</p>' + (dl ? '<dl class="ev-dl">' + dl + '</dl>' : '') + '</div>' +
       '<div class="pic">' + slot(f.cover, t('photo_course'), 'r-4-3') + '</div></section>' +
       '<section class="ev-body"><div class="ev-main" id="evMain"></div><aside class="ev-aside"><h2>' + t('question_title') + '</h2><p>' + t('question_text', { p: '<span dir="ltr">' + esc(c.phone) + '</span>' }) + '</p><a class="link-more" href="index.html#contact">' + t('nav_contact') + ' ' + ARROW + '</a></aside></section></div>';
     pageTitle(tx(f.title)); mount('home', html);
