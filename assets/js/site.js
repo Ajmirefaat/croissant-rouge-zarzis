@@ -65,7 +65,7 @@
     return '<footer class="ft"><div class="wrap ft-grid">' +
       '<div><div class="ft-brand"><img src="assets/img/emblem.png" alt=""><div><b>' + t('org1') + '</b><span>' + t('org2') + '</span></div></div></div>' +
       '<div><h2>' + t('quick_links') + '</h2><ul><li><a href="about.html">' + t('nav_about') + '</a></li><li><a href="programs.html">' + t('nav_programs') + '</a></li><li><a href="news.html">' + t('nav_news') + '</a></li><li><a href="volunteer.html">' + t('volunteer_form') + '</a></li></ul></div>' +
-      '<div><h2>' + t('nav_contact') + '</h2><ul><li>' + txe(c.address) + '</li><li class="ltr-r" dir="ltr">' + esc(c.phone) + '</li><li class="ltr-r" dir="ltr">' + esc(c.email) + '</li></ul></div>' +
+      '<div><h2>' + t('nav_contact') + '</h2><ul><li>' + txe(c.address) + '</li><li class="ltr-r" dir="ltr">' + esc(c.phone) + '</li><li class="ltr-r" dir="ltr">' + mailLink(c.email) + '</li></ul></div>' +
       '<div><h2>' + t('follow') + '</h2><div class="social">' +
       (c.facebook ? '<a href="' + esc(c.facebook) + '" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg></a>' : '') +
       (c.instagram ? '<a href="' + esc(c.instagram) + '" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></a>' : '') +
@@ -105,6 +105,7 @@
       '<h3>' + txe(f.title) + '</h3>' + (dl ? '<dl class="dl">' + dl + '</dl>' : '<p>' + txe(f.desc) + '</p>') + '<div class="ev-foot">' + foot + '</div></article>';
   }
 
+  function mailLink(m) { return /^[^\s@\[\]]+@[^\s@\[\]]+\.[a-z]{2,}$/i.test(m || '') ? '<a href="mailto:' + esc(m) + '">' + esc(m) + '</a>' : esc(m || ''); }
   /* ---------- home slides ---------- */
   var CHEV = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
   function slideData(sl) {
@@ -229,7 +230,7 @@
         var c = s.contact;
         return '<section class="wrap sec" id="contact"><div class="sec-head"><h2 class="h2s">' + t('contact_title') + '</h2></div><div class="contact">' +
           '<div class="contact-info"><div class="slot r-16-10">' + (c.maps ? '<a class="btn btn-outline btn-sm" href="' + esc(c.maps) + '" target="_blank" rel="noopener">' + t('open_map') + '</a>' : esc(t('photo_map'))) + '</div>' +
-          '<dl class="dl-lg"><dt>' + t('lbl_address') + '</dt><dd>' + txe(c.address) + '</dd><dt>' + t('lbl_phone') + '</dt><dd class="ltr-r" dir="ltr">' + esc(c.phone) + '</dd><dt>' + t('lbl_email') + '</dt><dd class="ltr-r" dir="ltr">' + esc(c.email) + '</dd><dt>' + t('lbl_hours') + '</dt><dd>' + txe(c.hours) + '</dd></dl></div>' +
+          '<dl class="dl-lg"><dt>' + t('lbl_address') + '</dt><dd>' + txe(c.address) + '</dd><dt>' + t('lbl_phone') + '</dt><dd class="ltr-r" dir="ltr">' + esc(c.phone) + '</dd><dt>' + t('lbl_email') + '</dt><dd class="ltr-r" dir="ltr">' + mailLink(c.email) + '</dd><dt>' + t('lbl_hours') + '</dt><dd>' + txe(c.hours) + '</dd></dl></div>' +
           '<form class="form" id="contactForm" novalidate><div class="row"><label class="fld">' + t('c_name') + '<input type="text" name="name" required></label><label class="fld">' + t('c_contact') + '<input type="text" name="contact" required></label></div>' +
           '<label class="fld">' + t('c_subject') + '<input type="text" name="subject" required></label><label class="fld">' + t('c_message') + '<textarea name="body" rows="6" required></textarea></label>' +
           '<div id="contactMsg"></div><div style="margin-top:8px"><button class="btn btn-red" type="submit">' + t('c_send') + '</button></div></form></div></section>';

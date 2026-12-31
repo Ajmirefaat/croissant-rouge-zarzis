@@ -240,7 +240,7 @@
     ];
 
     var settings = {
-      contact: { address: L('[عنوان المقر]، جرجيس', '[Adresse du local], Zarzis', '[Office address], Zarzis'), phone: '[+216 00 000 000]', email: '[contact@…]',
+      contact: { address: L('[عنوان المقر]، جرجيس', '[Adresse du local], Zarzis', '[Office address], Zarzis'), phone: '[+216 00 000 000]', email: 'contact@croissantrougezarzis.org',
         hours: L('[أيام وساعات الاستقبال]', '[Jours et horaires d’accueil]', '[Opening days and hours]'), facebook: 'https://facebook.com', instagram: 'https://instagram.com', maps: '' },
       slides: [
         { id: 'sl1', type: 'message', on: true, image: 'assets/img/photos/field-support.jpg',
@@ -286,7 +286,7 @@
     };
 
     var outbox = [];
-    var db = { version: 3, refsV2: true, stepsV2: true, createdAt: now.toISOString(), programs: programs, news: news, forms: forms, responses: responses, messages: messages, users: users, activity: activity, outbox: outbox, settings: settings };
+    var db = { version: 3, refsV2: true, stepsV2: true, contactV1: true, createdAt: now.toISOString(), programs: programs, news: news, forms: forms, responses: responses, messages: messages, users: users, activity: activity, outbox: outbox, settings: settings };
     // confirmation emails for the most recent seeded responses
     ['v12', 'v11', 't7'].forEach(function (rid) {
       var r = db.responses.filter(function (x) { return x.id === rid; })[0];
@@ -328,7 +328,7 @@
     try { var raw = localStorage.getItem(KEY); if (raw) db = JSON.parse(raw); } catch (e) { db = null; }
     if (db && db.version === 2) migrate2(db);
     if (!db || db.version !== 3) { db = seed(); persist(); }
-    if (fixRefs(db) | fixSteps(db)) persist();
+    if (fixRefs(db) | fixSteps(db) | fixContact(db)) persist();
     return db;
   }
   /* v2 → v3: one banner becomes slides; the figures band is removed. Keeps everything else. */
@@ -367,6 +367,13 @@
     var nw = { ar: 'تحضر جلسة تعريفية بالمقر', fr: 'Vous assistez à une séance d’accueil au local', en: 'You attend a welcome session at the office' };
     if (x) Object.keys(old).forEach(function (k) { if (x[k] === old[k]) x[k] = nw[k]; });
     d.stepsV2 = true; return true;
+  }
+  /* The committee's real address replaces the placeholder (unless someone already typed another one). */
+  function fixContact(d) {
+    if (d.contactV1) return false;
+    var c = d.settings && d.settings.contact;
+    if (c && (!c.email || c.email === '[contact@…]')) c.email = 'contact@croissantrougezarzis.org';
+    d.contactV1 = true; return true;
   }
   function persist() {
     try { localStorage.setItem(KEY, JSON.stringify(db)); return true; }
