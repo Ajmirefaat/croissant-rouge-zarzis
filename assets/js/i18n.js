@@ -81,7 +81,6 @@ window.CRZ_I18N = {
   c_send: ['إرسال الرسالة', 'Envoyer le message'],
   c_sent: ['شكراً، وصلت رسالتك وسيتواصل معك فريقنا قريباً.', 'Merci, votre message est bien reçu. Notre équipe vous répondra bientôt.'],
   open_map: ['فتح الخريطة', 'Ouvrir le plan'],
-  footer_about: ['جزء من الحركة الدولية للصليب الأحمر والهلال الأحمر، في خدمة أهالي جرجيس', 'Membre du Mouvement international de la Croix-Rouge et du Croissant-Rouge, au service des habitants de Zarzis'],
   quick_links: ['روابط سريعة', 'Liens rapides'],
   volunteer_form: ['استمارة التطوع', 'Formulaire bénévole'],
   follow: ['تابعونا', 'Suivez-nous'],

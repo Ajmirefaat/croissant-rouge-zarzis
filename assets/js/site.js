@@ -63,7 +63,7 @@
   function footer() {
     var c = D.settings.contact;
     return '<footer class="ft"><div class="wrap ft-grid">' +
-      '<div><div class="ft-brand"><img src="assets/img/emblem.png" alt=""><div><b>' + t('org1') + '</b><span>' + t('org2') + '</span></div></div><p>' + t('footer_about') + '</p></div>' +
+      '<div><div class="ft-brand"><img src="assets/img/emblem.png" alt=""><div><b>' + t('org1') + '</b><span>' + t('org2') + '</span></div></div></div>' +
       '<div><h2>' + t('quick_links') + '</h2><ul><li><a href="about.html">' + t('nav_about') + '</a></li><li><a href="programs.html">' + t('nav_programs') + '</a></li><li><a href="news.html">' + t('nav_news') + '</a></li><li><a href="volunteer.html">' + t('volunteer_form') + '</a></li></ul></div>' +
       '<div><h2>' + t('nav_contact') + '</h2><ul><li>' + txe(c.address) + '</li><li class="ltr-r" dir="ltr">' + esc(c.phone) + '</li><li class="ltr-r" dir="ltr">' + esc(c.email) + '</li></ul></div>' +
       '<div><h2>' + t('follow') + '</h2><div class="social">' +
