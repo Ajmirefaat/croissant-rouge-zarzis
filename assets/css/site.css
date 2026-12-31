@@ -136,7 +136,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (max-width: 900px) {
   .slide { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .hero-pic { order: -1; min-height: 300px; }
-  .hero-red { min-height: 0; justify-content: flex-start; }
+  .hero-red { min-height: 0; justify-content: center; }
+  .slide.act .hero-red > p { display: none; }
   .hero-ctl { bottom: 28px; inset-inline-start: 40px; }
 }
 
@@ -407,7 +408,8 @@ fieldset.fs legend::before { content: ''; width: 8px; height: 8px; background: v
   .hero-pic { min-height: 240px; }
   .hero-dl { gap: 10px 28px; }
   .hero-ctl { bottom: 24px; inset-inline-start: 24px; }
-  .hero-btns .btn { flex: 1 1 100%; }
+  .hero-btns { flex-wrap: nowrap; }
+  .hero-btns .btn { flex: 1 1 0; min-width: 0; padding: 0 12px; }
   .sec { padding-top: 64px; }
   .grid-340, .cards, .pgrid, .mv { grid-template-columns: 1fr; }
   .feat-body { padding: 24px; }

@@ -5,7 +5,7 @@
   'use strict';
   var KEY = 'crz-demo-v1';
 
-  function L(ar, fr, en) { return { ar: ar, fr: fr == null ? '' : fr, en: en == null ? '' : en }; }
+  function L(ar, fr) { return { ar: ar, fr: fr == null ? '' : fr }; }
   function opt(list) { return list.map(function (o) { return L(o[0], o[1], o[2]); }); }
 
   var PROGRAM_OPTS = opt([
@@ -302,21 +302,20 @@
   function tx(obj, lang) {
     if (obj == null) return '';
     if (typeof obj === 'string') return obj;
-    return (obj[lang] && String(obj[lang]).trim()) ? obj[lang] : (obj.ar || obj.fr || obj.en || '');
+    return (obj[lang] && String(obj[lang]).trim()) ? obj[lang] : (obj.ar || obj.fr || '');
   }
   function hasLang(obj, lang) { return !!(obj && obj[lang] && String(obj[lang]).trim()); }
 
   var MONTHS = {
     ar: ['جانفي', 'فيفري', 'مارس', 'أفريل', 'ماي', 'جوان', 'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
-    fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
-    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
   };
   function fmtDate(iso, lang) {
     if (!iso) return '';
     var d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso);
     if (isNaN(d)) return iso;
     var m = MONTHS[lang] || MONTHS.ar;
-    return lang === 'en' ? d.getDate() + ' ' + m[d.getMonth()] + ' ' + d.getFullYear() : d.getDate() + ' ' + m[d.getMonth()] + ' ' + d.getFullYear();
+    return d.getDate() + ' ' + m[d.getMonth()] + ' ' + d.getFullYear();
   }
   function fmtShort(iso) { if (!iso) return ''; var d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); }
   function fmtTime(iso) { var d = new Date(iso); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }

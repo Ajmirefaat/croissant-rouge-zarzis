@@ -1,6 +1,6 @@
 # Croissant-Rouge Tunisien — Comité local de Zarzis
 
-Test version of the committee website: public site in Arabic, French and English, plus the staff dashboard.
+Test version of the committee website: public site in Arabic and French, plus the staff dashboard.
 
 **Demo mode:** there is no database yet. Everything you add (applications, news, messages, form changes) is saved only in the browser you use. Each visitor starts from the same sample content. No real email is sent: confirmation emails go to the dashboard's test outbox.
 

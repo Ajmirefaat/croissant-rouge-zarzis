@@ -95,7 +95,7 @@
     inp.click();
   };
   A.langTabs = function (cur, attr, objFor) {
-    return '<div class="langseg" role="group" aria-label="' + T('اللغة', 'Langue') + '">' + [['ar', 'عربي'], ['fr', 'FR'], ['en', 'EN']].map(function (l) {
+    return '<div class="langseg" role="group" aria-label="' + T('اللغة', 'Langue') + '">' + [['ar', 'عربي'], ['fr', 'FR']].map(function (l) {
       var miss = objFor && objFor.some(function (o) { return !C.hasLang(o, l[0]); });
       return '<button type="button" ' + attr + '="' + l[0] + '" aria-pressed="' + (cur === l[0]) + '">' + l[1] + (miss && l[0] !== 'ar' ? ' •' : '') + '</button>';
     }).join('') + '</div>';
@@ -251,7 +251,7 @@
     var accepted = vol.filter(function (r) { return r.status === 'accepted' && r.createdAt.slice(0, 4) === year; });
     var monthAgo = Date.now() - 30 * 864e5;
     var pub = d.news.filter(function (n) { return n.status === 'published'; }), drafts = d.news.filter(function (n) { return n.status === 'draft'; });
-    var missing = d.news.filter(function (n) { return n.status !== 'draft' && (!C.hasLang(n.title, 'fr') || !C.hasLang(n.title, 'en')); });
+    var missing = d.news.filter(function (n) { return n.status !== 'draft' && !C.hasLang(n.title, 'fr'); });
     var oldest = vol.filter(function (r) { return r.status === 'new'; }).slice(-1)[0];
     var quick = '';
     if (A.can('news')) quick += '<a class="btn btn-red" href="#news/new">' + A.ICONS.plus + T('خبر جديد', 'Nouvelle actualité') + '</a>';
@@ -269,7 +269,7 @@
     }
     if (A.can('news')) {
       kpis.push([T('أخبار منشورة', 'Actualités publiées'), pub.length, drafts.length + ' ' + T('مسودات', 'brouillons')]);
-      kpis.push([T('أخبار ناقصة الترجمة', 'Actualités à traduire'), missing.length, T('بدون نسخة FR أو EN', 'sans version FR ou EN')]);
+      kpis.push([T('أخبار ناقصة الترجمة', 'Actualités à traduire'), missing.length, T('بدون نسخة فرنسية', 'sans version française')]);
     }
     if (A.can('events')) kpis.push([T('تسجيلات هذا الأسبوع', 'Inscriptions cette semaine'), k.events, T('في النماذج والفعاليات', 'formulaires & événements')]);
     if (A.can('messages')) kpis.push([T('رسائل غير مقروءة', 'Messages non lus'), k.msgs, T('من نموذج «اتصل بنا»', 'du formulaire de contact')]);
@@ -296,7 +296,7 @@
     A.layout('overview', { title: T('نظرة عامة', 'Vue d’ensemble'), plainTitle: T('نظرة عامة', 'Vue d’ensemble'), body: body });
     Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (tr) { tr.onclick = function () { location.hash = tr.dataset.go; }; });
   };
-  function langChips(n) { return ['ar', 'fr', 'en'].map(function (l) { var ok = C.hasLang(n.title, l) && C.hasLang(n.body, l); return '<span class="lang-chip' + (ok ? '' : ' miss') + '">' + (l === 'ar' ? 'ع' : l.toUpperCase()) + '</span>'; }).join(''); }
+  function langChips(n) { return ['ar', 'fr'].map(function (l) { var ok = C.hasLang(n.title, l) && C.hasLang(n.body, l); return '<span class="lang-chip' + (ok ? '' : ' miss') + '">' + (l === 'ar' ? 'ع' : l.toUpperCase()) + '</span>'; }).join(''); }
   A.langChips = langChips;
 
   /* ---------- applications ---------- */

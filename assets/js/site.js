@@ -4,7 +4,7 @@
   var I = window.CRZ_I18N, C = window.CRZ, esc = C.esc;
   var D = C.load();
   var params = new URLSearchParams(location.search);
-  var LANGS = ['ar', 'fr', 'en'];
+  var LANGS = ['ar', 'fr'];
   var lang = params.get('lang');
   if (LANGS.indexOf(lang) < 0) { try { lang = localStorage.getItem('crz-lang'); } catch (e) { lang = null; } }
   if (LANGS.indexOf(lang) < 0) lang = 'ar';
@@ -48,7 +48,7 @@
   /* ---------- header & footer ---------- */
   function header(active) {
     var nav = [['home', 'index.html', 'nav_home'], ['about', 'about.html', 'nav_about'], ['programs', 'programs.html', 'nav_programs'], ['news', 'news.html', 'nav_news'], ['volunteer', 'volunteer.html', 'nav_volunteer'], ['contact', 'index.html#contact', 'nav_contact']];
-    var langs = [['ar', 'عربي'], ['fr', 'FR'], ['en', 'EN']];
+    var langs = [['ar', 'عربي'], ['fr', 'FR']];
     return '<div class="demo-bar"><div class="wrap"><span>' + t('test_banner') + '</span><a href="admin/">' + t('test_admin') + ' ' + ARROW + '</a></div></div>' +
       '<header class="hd"><div class="wrap hd-top">' +
       '<a class="brand" href="index.html"><img src="assets/img/emblem.png" alt=""><span><b>' + t('org1') + '</b><span>' + t('org2') + '</span></span></a>' +
@@ -469,7 +469,7 @@
   pages.email = function () {
     var m = C.byId(D.outbox, params.get('id') || '');
     if (!m) { document.getElementById('app').innerHTML = '<p class="empty">' + t('not_found') + '</p>'; return; }
-    var ml = m.lang || 'ar', mli = LANGS.indexOf(ml);
+    var ml = LANGS.indexOf(m.lang) >= 0 ? m.lang : (m.lang ? 'fr' : 'ar'), mli = LANGS.indexOf(ml);
     function tm(k) { return I[k][mli] || I[k][0]; }
     document.documentElement.lang = ml; document.documentElement.dir = ml === 'ar' ? 'rtl' : 'ltr';
     var f = C.form(m.formId);

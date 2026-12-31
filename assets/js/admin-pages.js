@@ -4,7 +4,7 @@
   var A = window.ADM, C = window.CRZ, esc = C.esc, T = A.T;
   var $ = function (id) { return document.getElementById(id); };
   var each = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
-  var LBL = { ar: 'العربية', fr: 'Français', en: 'English' };
+  var LBL = { ar: 'العربية', fr: 'Français' };
 
   /* ======================= NEWS ======================= */
   A.state.news = { filter: 'all', q: '', lang: 'ar' };
@@ -29,13 +29,13 @@
     var q = S.q.trim().toLowerCase();
     var list = d.news.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).filter(function (n) { return (S.filter === 'all' || n.status === S.filter) && (!q || C.tx(n.title, 'ar').toLowerCase().indexOf(q) >= 0 || C.tx(n.title, 'fr').toLowerCase().indexOf(q) >= 0); });
     var L = S.lang;
-    var missFr = !C.hasLang(work.title, 'fr') || !C.hasLang(work.body, 'fr'), missEn = !C.hasLang(work.title, 'en') || !C.hasLang(work.body, 'en');
+    var missFr = !C.hasLang(work.title, 'fr') || !C.hasLang(work.body, 'fr');
     var left = '<section class="card" style="flex:1 1 260px;max-width:320px;min-width:0"><div class="card-pad" style="display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)"><label class="searchbox" style="min-width:0">' + A.ICONS.search + '<input type="search" id="nq" value="' + esc(S.q) + '" placeholder="' + T('ابحث في الأخبار', 'Rechercher') + '"></label>' +
       '<div class="tabs">' + [['all', T('الكل', 'Tout')], ['published', A.STATUS.published], ['draft', A.STATUS.draft], ['scheduled', A.STATUS.scheduled]].map(function (t) { return '<button type="button" data-nf="' + t[0] + '" aria-selected="' + (S.filter === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div></div>' +
       '<ul class="ulist">' + (arg === 'new' ? '<li><button class="item-btn" aria-pressed="true"><span class="t1">' + (esc(work.title.ar) || T('خبر جديد', 'Nouvelle actualité')) + '</span><span class="t2">' + A.chip('draft') + '</span></button></li>' : '') +
       list.map(function (n) { return '<li><button type="button" class="item-btn" data-n="' + n.id + '" aria-pressed="' + (n.id === work.id) + '"><span class="t1">' + esc(C.tx(n.title, 'ar') || '—') + '</span><span class="t2">' + A.chip(n.status) + (n.pinned ? A.chip('scheduled', T('مثبّت', 'À la une')) : '') + '<span>' + A.date(n.date) + '</span></span></button></li>'; }).join('') + '</ul></section>';
-    var tabs = '<div class="ul-tabs" role="tablist" aria-label="' + T('لغة المحتوى', 'Langue du contenu') + '">' + ['ar', 'fr', 'en'].map(function (l) {
-      var miss = l === 'fr' ? missFr : l === 'en' ? missEn : !C.hasLang(work.title, 'ar');
+    var tabs = '<div class="ul-tabs" role="tablist" aria-label="' + T('لغة المحتوى', 'Langue du contenu') + '">' + ['ar', 'fr'].map(function (l) {
+      var miss = l === 'fr' ? missFr : !C.hasLang(work.title, 'ar');
       return '<button type="button" role="tab" data-l="' + l + '" aria-selected="' + (L === l) + '">' + LBL[l] + (miss ? ' <span class="miss">' + T('ناقص', 'manquant') + '</span>' : ' <span class="okdot"></span>') + '</button>';
     }).join('') + '</div>';
     var dir = L === 'ar' ? 'rtl' : 'ltr';
@@ -54,7 +54,7 @@
       '<div id="nErr"></div><div style="display:flex;flex-direction:column;gap:8px"><button class="btn btn-red" id="nPublish">' + (work.status === 'scheduled' ? T('حفظ وجدولة', 'Enregistrer et programmer') : T('نشر', 'Publier')) + '</button><button class="btn" id="nDraft">' + T('حفظ كمسودة', 'Enregistrer en brouillon') + '</button>' +
       (orig ? '<a class="btn btn-ghost" href="../article.html?id=' + encodeURIComponent(work.id) + '&preview=1" target="_blank">' + T('معاينة في الموقع', 'Aperçu sur le site') + ' ' + A.ICONS.ext + '</a>' : '') +
       (canDelete && orig ? '<button class="btn btn-danger" id="nDel">' + T('حذف الخبر', 'Supprimer') + '</button>' : '') + '</div></div></section>' +
-      ((missFr || missEn) ? '<div class="warn-box">' + (missFr && missEn ? T('النسختان الفرنسية والإنجليزية ناقصتان.', 'Les versions française et anglaise manquent.') : missFr ? T('النسخة الفرنسية ناقصة.', 'La version française manque.') : T('النسخة الإنجليزية ناقصة.', 'La version anglaise manque.')) + ' ' + T('سيظهر الخبر بالعربية لزوار هذه اللغات حتى تُكمَل الترجمة.', 'L’actualité s’affichera en arabe pour ces visiteurs tant que la traduction manque.') + '</div>' : '') + '</div>';
+      (missFr ? '<div class="warn-box">' + T('النسخة الفرنسية ناقصة.', 'La version française manque.') + ' ' + T('سيظهر الخبر بالعربية لزوار الصفحة الفرنسية حتى تُكمَل الترجمة.', 'L’actualité s’affichera en arabe pour les visiteurs francophones tant que la traduction manque.') + '</div>' : '') + '</div>';
     A.layout('news', { title: T('الأخبار', 'Actualités'), plainTitle: T('الأخبار', 'Actualités'), actions: '<a class="btn btn-red" href="#news/new">' + A.ICONS.plus + T('خبر جديد', 'Nouvelle actualité') + '</a>', body: '<div class="cols">' + left + editor + aside + '</div>' });
     each('[data-n]', function (b) { b.onclick = function () { location.hash = '#news/' + b.dataset.n; }; });
     each('[data-nf]', function (b) { b.onclick = function () { S.filter = b.dataset.nf; A.pages.news(arg); }; });
@@ -121,15 +121,15 @@
     }).join('');
     var settings = '<section class="card settings">' + (sel ? '<div class="hd"><div class="k">' + T('إعدادات الحقل', 'Réglages du champ') + '</div><h2 id="selTitle">' + esc(A.tl(sel.label)) + '</h2></div><div class="bd">' +
       '<div class="stack" style="gap:10px"><div class="lbl-sm" style="margin:0">' + T('نص السؤال باللغات الثلاث', 'Libellé dans les trois langues') + '</div>' +
-      ['ar', 'fr', 'en'].map(function (l) { return '<label class="f"' + (l !== 'ar' ? ' dir="ltr"' : '') + '>' + LBL[l] + '<input type="text" data-lab="' + l + '" value="' + esc(sel.label[l] || '') + '"></label>'; }).join('') + '</div>' +
+      ['ar', 'fr'].map(function (l) { return '<label class="f"' + (l !== 'ar' ? ' dir="ltr"' : '') + '>' + LBL[l] + '<input type="text" data-lab="' + l + '" value="' + esc(sel.label[l] || '') + '"></label>'; }).join('') + '</div>' +
       '<label class="f">' + T('نوع الحقل', 'Type de champ') + '<select id="fType"' + (sel.locked ? ' disabled' : '') + '>' + Object.keys(A.TYPES).map(function (k) { return '<option value="' + k + '"' + (sel.type === k ? ' selected' : '') + '>' + A.TYPES[k][1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="f">' + T('القسم', 'Section') + '<select id="fSec">' + W.sections.map(function (s) { return '<option value="' + s.id + '"' + (sel.sec === s.id ? ' selected' : '') + '>' + esc(A.tl(s.title)) + '</option>'; }).join('') + '</select></label>' +
       '<div><div class="sw-row"><span>' + T('حقل إجباري', 'Obligatoire') + '</span><button type="button" class="switch red" role="switch" id="fReq" aria-checked="' + sel.req + '"' + (sel.locked ? ' disabled' : '') + '></button></div>' +
       '<div class="sw-row"><span>' + T('يظهر في ورقة PDF', 'Visible sur la fiche PDF') + '</span><button type="button" class="switch" role="switch" id="fPdf" aria-checked="' + (sel.pdf !== false) + '"></button></div>' +
       '<div class="sw-row"><span>' + T('عرض الحقل', 'Largeur') + '</span><div class="seg"><button type="button" data-w="half" class="s-dark" aria-pressed="' + (sel.width === 'half') + '">' + T('نصف', 'Demi') + '</button><button type="button" data-w="full" class="s-dark" aria-pressed="' + (sel.width === 'full') + '">' + T('كامل', 'Pleine') + '</button></div></div></div>' +
       (sel.locked ? '<div class="info-box">' + T('حقل البريد ثابت: تُرسَل إليه رسالة التأكيد، لذلك لا يمكن حذفه أو جعله اختيارياً.', 'Le champ e-mail est fixe : la confirmation y est envoyée, il ne peut donc pas être supprimé ni rendu facultatif.') + '</div>' : '') +
-      (['radio', 'multi', 'select'].indexOf(sel.type) >= 0 ? '<div><div class="lbl-sm">' + T('الخيارات (عربي / FR / EN)', 'Options (arabe / FR / EN)') + '</div>' + sel.options.map(function (o, i) {
-        return '<div class="card" style="padding:8px;margin-bottom:6px"><div class="opt-row"><input class="inp" data-opt="' + i + '" data-ol="ar" value="' + esc(o.ar) + '" aria-label="' + T('الخيار بالعربية', 'Option en arabe') + '"><span class="mv-btns"><button type="button" data-oup="' + i + '"' + (i ? '' : ' disabled') + '>' + A.ICONS.up + '</button></span><button type="button" class="x" data-odel="' + i + '" aria-label="' + T('حذف الخيار', 'Supprimer l’option') + '">×</button></div><div class="opt-row" dir="ltr"><input class="inp" data-opt="' + i + '" data-ol="fr" value="' + esc(o.fr) + '" placeholder="FR"><input class="inp" data-opt="' + i + '" data-ol="en" value="' + esc(o.en) + '" placeholder="EN"></div></div>';
+      (['radio', 'multi', 'select'].indexOf(sel.type) >= 0 ? '<div><div class="lbl-sm">' + T('الخيارات (عربي / FR)', 'Options (arabe / FR)') + '</div>' + sel.options.map(function (o, i) {
+        return '<div class="card" style="padding:8px;margin-bottom:6px"><div class="opt-row"><input class="inp" data-opt="' + i + '" data-ol="ar" value="' + esc(o.ar) + '" aria-label="' + T('الخيار بالعربية', 'Option en arabe') + '"><span class="mv-btns"><button type="button" data-oup="' + i + '"' + (i ? '' : ' disabled') + '>' + A.ICONS.up + '</button></span><button type="button" class="x" data-odel="' + i + '" aria-label="' + T('حذف الخيار', 'Supprimer l’option') + '">×</button></div><div class="opt-row" dir="ltr"><input class="inp" data-opt="' + i + '" data-ol="fr" value="' + esc(o.fr) + '" placeholder="FR"></div></div>';
       }).join('') + '<button type="button" class="btn btn-sm" id="addOpt">+ ' + T('إضافة خيار', 'Ajouter une option') + '</button></div>' : '') +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="mv-btns"><button type="button" id="fUp" aria-label="' + T('نقل للأعلى', 'Monter') + '">' + A.ICONS.up + '</button><button type="button" id="fDn" aria-label="' + T('نقل للأسفل', 'Descendre') + '">' + A.ICONS.down + '</button></span><button type="button" class="btn btn-sm" id="fDup">' + T('نسخ الحقل', 'Dupliquer') + '</button>' + (sel.locked ? '' : '<button type="button" class="btn btn-sm btn-danger" id="fDel">' + T('حذف الحقل', 'Supprimer') + '</button>') + '</div></div>'
       : '<div class="empty">' + T('اختر حقلاً لتعديله.', 'Sélectionnez un champ.') + '</div>') + '</section>';
@@ -162,8 +162,8 @@
         if (fieldsIn) { var other = W.sections.filter(function (x) { return x !== s; })[0]; W.fields.forEach(function (f) { if (f.sec === s.id) f.sec = other.id; }); }
         W.sections = W.sections.filter(function (x) { return x !== s; }); rer();
       } });
-      btns.push({ label: T('حفظ', 'OK'), cls: 'btn-red', onClick: function (m) { ['ar', 'fr', 'en'].forEach(function (l) { s.title[l] = m.querySelector('[data-st="' + l + '"]').value; }); rer(); } });
-      A.modal(T('عنوان القسم', 'Titre de la section'), ['ar', 'fr', 'en'].map(function (l) { return '<label class="f"' + (l !== 'ar' ? ' dir="ltr"' : '') + '>' + LBL[l] + '<input type="text" data-st="' + l + '" value="' + esc(s.title[l] || '') + '"></label>'; }).join('') + (fieldsIn && W.sections.length > 1 ? '<div class="info-box">' + T('عند حذف القسم تُنقل حقوله إلى قسم آخر.', 'Si vous supprimez la section, ses champs seront déplacés.') + '</div>' : ''), btns);
+      btns.push({ label: T('حفظ', 'OK'), cls: 'btn-red', onClick: function (m) { ['ar', 'fr'].forEach(function (l) { s.title[l] = m.querySelector('[data-st="' + l + '"]').value; }); rer(); } });
+      A.modal(T('عنوان القسم', 'Titre de la section'), ['ar', 'fr'].map(function (l) { return '<label class="f"' + (l !== 'ar' ? ' dir="ltr"' : '') + '>' + LBL[l] + '<input type="text" data-st="' + l + '" value="' + esc(s.title[l] || '') + '"></label>'; }).join('') + (fieldsIn && W.sections.length > 1 ? '<div class="info-box">' + T('عند حذف القسم تُنقل حقوله إلى قسم آخر.', 'Si vous supprimez la section, ses champs seront déplacés.') + '</div>' : ''), btns);
     }
     $('bSave').onclick = function () {
       var db = A.db(), f = C.form(formId);
@@ -268,7 +268,7 @@
       '<div class="stack" style="gap:10px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label class="check"><input type="checkbox" id="eAD"' + (W.autoDeadline ? ' checked' : '') + '>' + T('في آخر أجل', 'À la date limite') + '</label><input type="date" class="inp" id="eDeadline" value="' + esc(W.deadline || '') + '" style="width:auto;flex:1" aria-label="' + T('آخر أجل', 'Date limite') + '"></div>' +
       '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label class="check"><input type="checkbox" id="eAF"' + (W.autoFull ? ' checked' : '') + '>' + T('عند اكتمال العدد', 'Quand c’est complet') + '</label><input type="number" min="0" class="inp" id="eCap" value="' + (W.capacity || '') + '" placeholder="' + T('عدد الأماكن', 'Places') + '" style="width:120px" aria-label="' + T('عدد الأماكن', 'Nombre de places') + '"></div>' +
       '<label class="f">' + T('النص الظاهر عند الإغلاق', 'Message affiché à la clôture') + ' (' + LBL[L] + ')<input type="text" data-tx="closedText" dir="' + dir + '" value="' + esc(W.closedText[L] || '') + '"></label></div></div></section>';
-    var VARS = ML === 'ar' ? ['{الاسم}', '{رقم_الطلب}', '{اسم_النموذج}', '{الموعد}', '{المكان}'] : ML === 'fr' ? ['{nom}', '{numero}', '{formulaire}', '{date}', '{lieu}'] : ['{name}', '{ref}', '{form}', '{date}', '{place}'];
+    var VARS = ML === 'fr' ? ['{nom}', '{numero}', '{formulaire}', '{date}', '{lieu}'] : ['{الاسم}', '{رقم_الطلب}', '{اسم_النموذج}', '{الموعد}', '{المكان}'];
     var mail = '<section class="card" id="mailCard"><div class="card-hd"><h2>' + T('رسالة التأكيد بالبريد', 'E-mail de confirmation') + '</h2><button type="button" class="switch" role="switch" id="eMail" aria-checked="' + !!W.mail.on + '" aria-label="' + T('إرسال رسالة التأكيد', 'Envoyer la confirmation') + '"></button></div>' +
       (W.mail.on ? '<div class="card-pad stack">' + A.langTabs(ML, 'data-ml', [W.mail.subject, W.mail.body]) +
         '<label class="f">' + T('الموضوع', 'Objet') + '<input type="text" id="mSubj" dir="' + mdir + '" value="' + esc(W.mail.subject[ML] || '') + '"></label>' +
